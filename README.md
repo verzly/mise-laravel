@@ -135,7 +135,7 @@ laravel --version
 > [!NOTE]
 > Until the first tagged plugin release is published, install from `#master` instead of `#latest`. The `latest`, `vX`, and `vX.Y` channel tags are created by the release workflow.
 
-Once the plugin is installed, [start managing CLI versions](#usage).
+Once the plugin is installed, continue with [usage](#usage) or [up-to-date](#up-to-date).
 
 > [!TIP]
 > For reproducible environments, pin both the plugin release and the Laravel CLI version. Plugin releases and Laravel CLI releases are independent.
