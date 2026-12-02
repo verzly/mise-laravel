@@ -23,6 +23,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
   - [Laravel CLI](#laravel-cli)
   - [Laravel for PHP](#laravel-for-php)
   - [Laravel for Rust](#laravel-for-rust)
+  - [Node.js and package managers](#nodejs-and-package-managers)
   - [Version management](#version-management)
   - [Project configuration](#project-configuration)
   - [PATH conflicts](#path-conflicts)
@@ -222,6 +223,33 @@ mise exec -- laravel new rust-api-demo --rust
 The Rust toolchain is not installed by the Laravel CLI plugin itself.
 
 See the official [Laravel for Rust installation guide](https://laravel.com/rust/docs/installation) for framework prerequisites.
+
+### Node.js and package managers
+
+The Laravel CLI can install and build frontend dependencies through npm using `laravel new ... --npm`. Node.js is required for that path.
+
+Install Node.js and one package manager with mise:
+
+```sh
+# pnpm
+mise use -g node@latest pnpm@latest
+pnpm --version
+
+# OR bun (standalone runtime and package manager)
+mise use -g bun@latest
+bun --version
+```
+
+To use pnpm or bun instead of npm for a new Laravel PHP application, skip the CLI's Node step and run the chosen manager yourself:
+
+```sh
+mise exec -- laravel new example-app --php --no-node
+cd example-app
+pnpm install
+pnpm run build
+```
+
+Replace `pnpm` with `bun` when using Bun. Laravel for Rust also requires Node.js; install it with the commands above, then use pnpm or bun for the generated project's frontend commands.
 
 ### Version management
 
