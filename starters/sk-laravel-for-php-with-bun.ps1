@@ -1,3 +1,3 @@
 $ErrorActionPreference = 'Stop'
-& "$PSScriptRoot/../install.ps1" -ForPhp -WithBun @args
+& "$PSScriptRoot/../install/install.ps1" -ForPhp -WithBun @args
 exit $LASTEXITCODE

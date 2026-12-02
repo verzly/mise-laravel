@@ -142,24 +142,24 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 
 ### Install script
 
-`install.sh` and `install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
+`install/install.sh` and `install/install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
 
 The Laravel CLI is always added to the global mise config with `auto_update` enabled. `-g` / `--global` applies to the optional runtime and Node.js tools; without it, those tools are written to the nearest project config in the current directory.
 
 ```sh
 # Laravel CLI global; PHP and pnpm local to the current project
-./install.sh --for-php --with-node-pnpm
+./install/install.sh --for-php --with-node-pnpm
 
 # Also install PHP and pnpm globally
-./install.sh --for-php --with-node-pnpm -g
+./install/install.sh --for-php --with-node-pnpm -g
 ```
 
 ```powershell
 # Laravel CLI global; PHP and pnpm local to the current project
-.\install.ps1 -ForPhp -WithNodePnpm
+.\install\install.ps1 -ForPhp -WithNodePnpm
 
 # Also install PHP and pnpm globally
-.\install.ps1 -ForPhp -WithNodePnpm -Global
+.\install\install.ps1 -ForPhp -WithNodePnpm -Global
 ```
 
 The named entry points in `starters/` are thin wrappers around the same scripts:
@@ -180,10 +180,10 @@ Each starter exists as both `.sh` and `.ps1`; for example:
 To run the shell installer directly from GitHub, pass its arguments after `sh -s --`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install.sh | sh -s -- --for-php --with-node-pnpm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-php --with-node-pnpm
 ```
 
-If `install.sh` cannot find mise, it offers to run the official `curl -fsSL https://mise.run | sh` installer. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
+If `install/install.sh` cannot find mise, it offers to run the official `curl -fsSL https://mise.run | sh` installer. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
 ### Up-to-date
 
