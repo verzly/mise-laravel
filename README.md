@@ -144,7 +144,7 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 
 `install/install.sh` and `install/install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
 
-The Laravel CLI is always added to the global mise config with `auto_update` enabled. `-g` / `--global` applies to the optional runtime and Node.js tools; without it, those tools are written to the nearest project config in the current directory.
+The Laravel CLI is always added to the global mise config with `auto_update` enabled; a project-local Laravel CLI has no practical benefit. Flags can be combined, but `-g` / `--global` is all-or-nothing: it applies to every selected optional toolchain. Without it, all optional tools are written to the nearest project config in the current directory.
 
 #### Linux and macOS
 
@@ -158,7 +158,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1)))
 ```
 
-Append one of these flag sets to the command:
+Append the flags for the toolchain you need:
 
 | Toolchain | Linux/macOS flags | Windows flags |
 |---|---|---|
