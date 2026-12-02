@@ -158,6 +158,19 @@ mise stores one installation per resolved version. "Local" means the version req
 
 </details>
 
+<details>
+<summary><strong>Where is mise.toml created, and can I move it?</strong></summary>
+
+Without `-g` / `-Global`, the installer writes tool requests to the nearest project `mise.toml`. If no project config exists, it creates `mise.toml` in the directory where you ran the command.
+
+The file is portable. If you ran the installer before creating your Laravel project, move `mise.toml` into the Laravel project root. From then on, its versions apply in that root and every subdirectory.
+
+For example, your global config may pin `php@8.1` for an older project, while the new Laravel project's `mise.toml` requests `php@8.5`. Running `php` inside the Laravel project uses 8.5; outside it, the global 8.1 remains active.
+
+With `-g` / `-Global`, no project `mise.toml` is created. The requests go to the global mise config: `~/.config/mise/config.toml` (`%USERPROFILE%\.config\mise\config.toml` on Windows). The Laravel CLI is always written there.
+
+</details>
+
 #### Linux and macOS
 
 ```sh
