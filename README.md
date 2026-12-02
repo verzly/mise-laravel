@@ -1,1 +1,334 @@
-# mise-laravel — Laravel CLI distribution plugin for mise
+# verzly/mise-laravel
+
+> [!IMPORTANT]
+> `verzly/mise-laravel` manages the standalone **Laravel CLI**, not the Laravel PHP framework, Laravel for Rust, or the legacy Composer-based `laravel/installer`. The CLI version and the framework version are independent.
+>
+> The official Laravel CLI is new. As of 2026-12-02, upstream publishes `0.3.0` (stable) and `0.3.0-rc.1` (prerelease). Install the latest stable release with `laravel@latest`.
+
+`verzly/mise-laravel` is a [jdx/mise](https://github.com/jdx/mise) plugin that installs and manages the official Laravel CLI on Linux, macOS, and Windows.
+
+Install multiple CLI versions side by side, switch between them globally or per project, and use the same Laravel development tooling across reproducible environments. The plugin downloads prebuilt binaries from the official [`laravel/cli-releases`](https://github.com/laravel/cli-releases) repository; it does not need PHP, Composer, Rust, Cargo, Node.js, or administrator privileges to install the CLI.
+
+`verzly/mise-laravel` is a sister project to [`verzly/mise-php`](https://github.com/verzly/mise-php), which manages PHP itself. The two plugins are independent: installing one does not install the other.
+
+- [How it works](#how-does-it-differ-from-the-other-laravel-installers)
+  - [Official binaries](#official-binaries)
+  - [What the plugin does not do](#what-the-plugin-does-not-do)
+- [Supported platforms](#supported-platforms)
+- [Get started](#get-started)
+  - [Install mise](#install-mise)
+  - [Install the plugin](#install-the-plugin)
+  - [Up-to-date](#up-to-date)
+- [Usage](#usage)
+  - [Laravel CLI](#laravel-cli)
+  - [Laravel for PHP](#laravel-for-php)
+  - [Laravel for Rust](#laravel-for-rust)
+  - [Version management](#version-management)
+  - [Project configuration](#project-configuration)
+  - [PATH conflicts](#path-conflicts)
+- [Debugging](#debugging)
+- [Known Issues](#known-issues)
+- [Contributing](#contributing)
+- [Security](#security)
+- [License & Acknowledgments](#license--acknowledgments)
+
+Read on to learn how the plugin maps upstream releases to mise versions and platforms. Or jump straight to [Get started](#get-started) for installation.
+
+## How does it differ from the other Laravel installers?
+
+The Laravel CLI is distributed as a standalone native executable. It is separate from:
+
+- the legacy Composer package `laravel/installer`, which requires PHP and Composer;
+- the `laravel` command shipped by [Laravel Herd](https://herd.laravel.com/);
+- the Laravel PHP framework version used by an application;
+- the Laravel for Rust framework version used by a Rust application.
+
+`verzly/mise-laravel` installs only the official CLI executable from `laravel/cli-releases`. It does not install or modify PHP, Composer, Rust, Node.js, Git, Laravel Herd, or any framework packages.
+
+### Official binaries
+
+The official installer scripts use `cargo-dist` artifacts published on GitHub Releases. The plugin resolves the same release assets directly:
+
+| Platform | Asset |
+|---|---|
+| Linux x86_64, glibc 2.35+ | `laravel-cli-x86_64-unknown-linux-gnu.tar.xz` |
+| Linux x86_64, older glibc or musl | `laravel-cli-x86_64-unknown-linux-musl.tar.xz` |
+| Linux ARM64, glibc 2.35+ | `laravel-cli-aarch64-unknown-linux-gnu.tar.xz` |
+| macOS ARM64 | `laravel-cli-aarch64-apple-darwin.tar.xz` |
+| macOS x86_64 | `laravel-cli-x86_64-apple-darwin.tar.xz` |
+| Windows x86_64 | `laravel-cli-x86_64-pc-windows-msvc.zip` |
+| Windows ARM64 | `laravel-cli-aarch64-pc-windows-msvc.zip` |
+
+Every downloaded asset is verified against the SHA-256 checksum published next to it. The official installation scripts are never executed.
+
+See [docs/upstream-distribution.md](docs/upstream-distribution.md) for the verified upstream contract, archive layouts, and known limitations.
+
+### What the plugin does not do
+
+- It does not manage PHP, Composer, Rust, Cargo, Node.js, or Git.
+- It does not install Laravel framework packages or create applications by itself.
+- It does not build the Laravel CLI from source.
+- It does not mirror binaries or install a global command outside mise.
+- It does not require `sudo` or administrator access.
+
+## Supported platforms
+
+| Operating system | Architecture | Support |
+|---|---|---|
+| Linux | x86_64 | glibc 2.35+ uses the GNU build; older glibc and musl use the static musl build |
+| Linux | ARM64 | Requires glibc 2.35 or newer |
+| macOS | ARM64 | Supported |
+| macOS | x86_64 | Supported |
+| Windows | x86_64 | Supported |
+| Windows | ARM64 | Supported when upstream publishes the asset |
+
+Upstream does not publish a Linux ARM64 musl build. Unsupported platforms fail with the requested version, detected OS, detected architecture, and the reason.
+
+## Get started
+
+> [!IMPORTANT]
+> The plugin requires a [jdx/mise](https://github.com/jdx/mise) installation. <a href="https://mise.jdx.dev/getting-started.html" target="_blank">Go to the install guide</a>
+
+### Install mise
+
+```sh
+# Linux or macOS
+curl https://mise.run | sh
+
+# Windows
+winget install jdx.mise
+```
+
+Activate mise in your shell so global tools and shims work. <a href="https://mise.jdx.dev/getting-started.html#activate-mise" target="_blank">Go to the activation guide</a>
+
+```sh
+# Linux or macOS
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
+
+# Windows PowerShell
+(&mise activate pwsh) | Out-String | Invoke-Expression
+```
+
+### Install the plugin
+
+```sh
+# Track the latest stable plugin release
+mise plugins install laravel https://github.com/verzly/mise-laravel#latest
+
+# Or pin an exact plugin release
+mise plugins install laravel https://github.com/verzly/mise-laravel#v0.1.0
+
+# Install and select the latest stable Laravel CLI globally
+mise use -g laravel@latest
+
+# Verify
+laravel --version
+```
+
+> [!NOTE]
+> Until the first tagged plugin release is published, install from `#master` instead of `#latest`. The `latest`, `vX`, and `vX.Y` channel tags are created by the release workflow.
+
+Once the plugin is installed, [start managing CLI versions](#usage).
+
+> [!TIP]
+> For reproducible environments, pin both the plugin release and the Laravel CLI version. Plugin releases and Laravel CLI releases are independent.
+
+### Up-to-date
+
+```sh
+# Upgrade the plugin, following its installed target such as #latest
+mise plugins update laravel
+
+# Upgrade the plugin to a specific release tag
+mise plugins update laravel#v0.1.0
+
+# Upgrade an installed Laravel CLI version to the latest matching release
+mise upgrade laravel
+```
+
+Plugin release channels follow the `verzly` convention:
+
+| Tag | Purpose |
+|---|---|
+| `vX.Y.Z` | Exact immutable plugin release |
+| `vX.Y` | Latest eligible release in a minor series |
+| `vX` | Latest eligible release in a major series |
+| `latest` | Latest stable plugin release |
+| `next` | Latest plugin release, including prereleases |
+
+`latest` never moves to a prerelease. Plugin updates and Laravel CLI updates are separate operations.
+
+## Usage
+
+After installing the plugin, mise can install tools named `laravel` from the official CLI releases.
+
+### Laravel CLI
+
+```sh
+# List stable Laravel CLI versions
+mise ls-remote laravel
+
+# List stable versions plus prereleases
+mise ls-remote --prerelease laravel
+
+# Print the latest stable version
+mise latest laravel
+
+# Check installed versions
+mise ls laravel
+
+# Latest stable version
+mise use laravel@latest
+
+# Latest patch in a major or minor series
+mise use laravel@0
+mise use laravel@0.3
+
+# Exact version
+mise use laravel@0.3.0
+
+# Exact prerelease
+mise use laravel@0.3.0-rc.1
+
+# Check the active version
+laravel --version
+```
+
+### Laravel for PHP
+
+The CLI can create a Laravel PHP application. The application's PHP, Composer, Node.js, and database tooling are separate requirements; install them with mise or your normal system tooling.
+
+```sh
+mise exec -- laravel new example-app --php
+```
+
+### Laravel for Rust
+
+Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Those dependencies are not installed by this plugin.
+
+```sh
+mise exec -- laravel new rust-api-demo --rust
+```
+
+See the official [Laravel for Rust installation guide](https://laravel.com/rust/docs/installation) for framework prerequisites.
+
+### Version management
+
+Multiple CLI versions can coexist without overwriting each other.
+
+```sh
+mise install laravel@0.3.0
+mise install laravel@0.3.0-rc.1
+
+mise exec laravel@0.3.0 -- laravel --version
+mise exec laravel@0.3.0-rc.1 -- laravel --version
+
+# Remove one version
+mise uninstall laravel@0.3.0-rc.1
+```
+
+### Project configuration
+
+```toml
+[plugins]
+laravel = "https://github.com/verzly/mise-laravel#latest"
+
+[tools]
+laravel = "0.3.0"
+```
+
+Then run `mise install` in the project. The project pin overrides the global selection while the directory is active.
+
+### PATH conflicts
+
+Laravel Herd and the legacy Composer installer also provide a `laravel` command. mise puts its shims first when the tool is active, but an existing shell may still resolve an older installation.
+
+```sh
+# Show which executable the current environment uses
+mise which laravel
+
+# Rebuild shims after changing installations
+mise reshim
+```
+
+If the wrong binary wins, remove the conflicting directory from your shell `PATH` or disable the other Laravel installer for that shell. The plugin never modifies shell profiles, the Windows Registry, or global `PATH` entries.
+
+> [!WARNING]
+> The official installer also installs a self-updater, and `laravel new` may offer to update the CLI. This plugin installs only the versioned executable. Manage upgrades with `mise upgrade laravel`; do not let a self-update replace a version that mise pins.
+
+## Debugging
+
+```sh
+# Show mise's installation decisions and hook output
+MISE_VERBOSE=1 mise install -f laravel@0.3.0
+
+# Check the mise environment, plugin registration, and shims
+mise doctor
+
+# Inspect the installed files
+mise where laravel@0.3.0
+```
+
+Plugin errors name the requested version, platform, and the upstream URL or checksum that failed. For version discovery failures, set a GitHub token to raise the API rate limit:
+
+```sh
+export GITHUB_TOKEN=ghp_...
+mise ls-remote laravel
+```
+
+## Known Issues
+
+### Upstream version availability
+
+The Laravel CLI is new. Upstream currently publishes one stable release and one prerelease. `laravel@latest` resolves only to a stable release; a prerelease must be requested exactly, for example `laravel@0.3.0-rc.1`. If upstream publishes only prereleases, `latest` fails instead of silently installing one.
+
+The plugin reads the GitHub Releases API directly. GitHub rate limits unauthenticated requests; version listing can fail after repeated calls. Set `GITHUB_TOKEN` or `MISE_GITHUB_TOKEN` to authenticate.
+
+### Linux glibc requirement
+
+The GNU Linux builds require glibc 2.35 or newer. On older glibc, x86_64 falls back to the static musl build. Linux ARM64 has no musl fallback and fails clearly when glibc is too old.
+
+### No Linux ARM64 musl build
+
+Upstream does not publish `aarch64-unknown-linux-musl`. Alpine or musl-based ARM64 systems are unsupported until upstream adds the asset.
+
+### Self-updates
+
+The official CLI may offer to update itself. A self-update mutates the executable managed by mise and breaks version reproducibility. Use mise to install and switch CLI versions.
+
+### Checksums, not signatures
+
+Upstream publishes SHA-256 checksums but no signatures or attestations in the verified release metadata. The plugin verifies the published checksum. This detects corrupted downloads but does not provide an independent signature chain.
+
+## Contributing
+
+```sh
+# Link the working copy under a development name
+mise plugins link laravel-dev /path/to/verzly/mise-laravel
+
+# List versions and install through the development plugin
+mise ls-remote --prerelease laravel-dev
+
+# Run the install smoke test
+bash .github/scripts/check-laravel-install.sh laravel-dev 0.3.0 "$PWD"
+
+# Run the unit tests
+lua tests/versions_test.lua
+lua tests/platform_test.lua
+lua tests/releases_test.lua
+lua tests/installer_test.lua
+```
+
+Use Conventional Commits and Keep a Changelog. The release workflow is manual and must be dispatched from the default branch. Do not publish releases without maintainer authorization.
+
+## Security
+
+The plugin downloads only from the official `laravel/cli-releases` GitHub releases, verifies the published SHA-256 checksum, and never executes upstream installer scripts. See [SECURITY.md](SECURITY.md) for the vulnerability reporting process and supported versions.
+
+## License & Acknowledgments
+
+This project would not exist without the Laravel team and the creators and contributors of [mise-en-place](https://github.com/jdx/mise). It is open source and released under the [GNU Affero General Public License v3.0 (AGPL-3.0)](https://www.gnu.org/licenses/agpl-3.0.html).
+
+We are grateful to the Laravel team for the official CLI releases, and to the creators and contributors of [mise-en-place](https://github.com/jdx/mise) for the version management ecosystem and plugin support.
+
+Copyright (C) 2026 [Zoltán Rózsa](https://github.com/rozsazoltan) & [Verzly](https://github.com/verzly)

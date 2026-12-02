@@ -1,0 +1,91 @@
+name: Test Laravel Plugin
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Laravel CLI version used by the smoke tests
+        required: true
+        default: 0.3.0
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Check Lua syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in hooks/*.lua lib/*.lua tests/*.lua tests/fixtures/*.lua metadata.lua Injection.lua; do
+            luac5.1 -p "${file}"
+          done
+
+      - name: Run unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          lua5.1 tests/versions_test.lua
+          lua5.1 tests/platform_test.lua
+          lua5.1 tests/releases_test.lua
+          lua5.1 tests/installer_test.lua
+
+  check-label:
+    name: Check smoke-test label
+    runs-on: ubuntu-latest
+    outputs:
+      should-run: ${{ steps.check.outputs.should-run }}
+
+    steps:
+      - id: check
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should-run=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ contains(github.event.pull_request.labels.*.name, 'needs-ci') }}" = "true" ]; then
+            echo "should-run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should-run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  smoke:
+    name: Install smoke test - ${{ matrix.os }}
+    needs: check-label
+    if: needs.check-label.outputs.should-run == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      MISE_DATA_DIR: ${{ runner.temp }}/mise data
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mise
+        uses: jdx/mise-action@v4
+        with:
+          install: false
+          cache: false
+
+      - name: Install, verify and uninstall Laravel CLI
+        shell: bash
+        run: bash .github/scripts/check-laravel-install.sh laravel-dev "${{ inputs.version || '0.3.0' }}" "${{ github.workspace }}"
