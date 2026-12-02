@@ -265,7 +265,7 @@ Composer, Node.js, and database tooling remain separate requirements; install th
 Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Install the Rust toolchain before creating the project:
 
 ```sh
-mise use -g rust@latest
+mise use -g rust@stable
 rustc --version
 
 mise exec -- laravel new rust-api-demo --rust

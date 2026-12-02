@@ -121,7 +121,7 @@ if ($ForPhp) {
 }
 
 if ($ForRust) {
-    $plan += "$usePrefix rust@latest"
+    $plan += "$usePrefix rust@stable"
 }
 
 if ($WithNodeNpm) {
@@ -161,7 +161,7 @@ if ($ForPhp) {
 }
 
 if ($ForRust) {
-    Use-MiseTool -Spec 'rust@latest'
+    Use-MiseTool -Spec 'rust@stable'
 }
 
 if ($WithNodeNpm) {

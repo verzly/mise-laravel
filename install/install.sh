@@ -133,7 +133,7 @@ if [ "$for_php" = true ]; then
 fi
 
 if [ "$for_rust" = true ]; then
-  print_use rust@latest
+  print_use rust@stable
 fi
 
 if [ "$with_node_npm" = true ]; then
@@ -165,7 +165,7 @@ if [ "$for_php" = true ]; then
 fi
 
 if [ "$for_rust" = true ]; then
-  use_tool rust@latest
+  use_tool rust@stable
 fi
 
 if [ "$with_node_npm" = true ]; then
