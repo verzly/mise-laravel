@@ -1,0 +1,109 @@
+name: Delete release
+
+run-name: Delete release v${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version without the leading v, for example 0.10.1 or 0.10.1-rc.1
+        required: true
+      confirm:
+        description: Confirm deletion of the GitHub release and tag
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  delete-release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      CONFIRM: ${{ inputs.confirm }}
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ env.RELEASE_TOKEN }}
+
+      - name: Validate deletion input
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version="${VERSION}"
+
+          if [ "${CONFIRM}" != "true" ]; then
+            echo "Deletion must be confirmed before continuing." >&2
+            exit 1
+          fi
+
+          if [[ "${version}" == v* ]]; then
+            echo "Version input must not include the leading v: ${version}" >&2
+            exit 1
+          fi
+
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
+            echo "Version must be SemVer without a leading v, for example 0.10.1 or 0.10.1-rc.1." >&2
+            exit 1
+          fi
+
+          echo "tag=v${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Delete GitHub release
+        env:
+          GH_TOKEN: ${{ env.RELEASE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tag="${{ steps.release.outputs.tag }}"
+          error_file="$(mktemp)"
+
+          if gh release view "${tag}" >/dev/null 2>"${error_file}"; then
+            gh release delete "${tag}" --yes
+            echo "Deleted GitHub release: ${tag}"
+          elif grep -qiE "not found|HTTP 404" "${error_file}"; then
+            echo "GitHub release does not exist, skipping: ${tag}"
+          else
+            cat "${error_file}" >&2
+            exit 1
+          fi
+
+      - name: Delete git tag
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          tag="${{ steps.release.outputs.tag }}"
+
+          set +e
+          git ls-remote --exit-code --tags --refs origin "refs/tags/${tag}" >/dev/null 2>&1
+          status=$?
+          set -e
+
+          if [ "${status}" -eq 0 ]; then
+            git push origin ":refs/tags/${tag}"
+            echo "Deleted git tag: ${tag}"
+          elif [ "${status}" -eq 2 ]; then
+            echo "Git tag does not exist, skipping: ${tag}"
+          else
+            echo "Failed to check remote tag: ${tag}" >&2
+            exit "${status}"
+          fi
+
+      - name: Update channel tags
+        env:
+          GH_TOKEN: ${{ env.RELEASE_TOKEN }}
+        shell: bash
+        run: bash .github/scripts/update-channel-tags.sh
