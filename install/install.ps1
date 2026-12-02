@@ -21,8 +21,8 @@ param(
     [Alias('with-bun')]
     [switch]$WithBun,
 
-    [Alias('without-sqlite')]
-    [switch]$WithoutSqlite,
+    [Alias('with-sqlite')]
+    [switch]$WithSqlite,
 
     [Alias('with-postgresql')]
     [switch]$WithPostgresql,
@@ -60,7 +60,7 @@ Options:
   -WithNodeNpm      Install Node.js and npm.
   -WithNodePnpm     Install Node.js and pnpm.
   -WithBun          Install Bun.
-  -WithoutSqlite    Skip SQLite (installed by default).
+  -WithSqlite       Install SQLite via conda.
   -WithPostgresql   Install PostgreSQL via conda.
   -Global, -g       Install the selected toolchains globally instead of locally.
   -Yes, -y          Accept the listed commands without prompting.
@@ -176,7 +176,7 @@ if ($WithNodePnpm) {
 if ($WithBun) {
     $plan += "$usePrefix bun@$BunVersion"
 }
-if (-not $WithoutSqlite) {
+if ($WithSqlite) {
     $plan += "$usePrefix conda:sqlite@$SqliteVersion"
 }
 if ($WithPostgresql) {
@@ -222,7 +222,7 @@ if ($WithNodePnpm) {
 if ($WithBun) {
     Use-MiseTool -Spec "bun@$BunVersion"
 }
-if (-not $WithoutSqlite) {
+if ($WithSqlite) {
     Use-MiseTool -Spec "conda:sqlite@$SqliteVersion"
 }
 if ($WithPostgresql) {

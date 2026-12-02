@@ -17,7 +17,7 @@ for_rust=false
 with_node_npm=false
 with_node_pnpm=false
 with_bun=false
-without_sqlite=false
+with_sqlite=false
 with_postgresql=false
 assume_yes=false
 
@@ -35,7 +35,7 @@ Options:
   --with-node-npm     Install Node.js and npm.
   --with-node-pnpm    Install Node.js and pnpm.
   --with-bun          Install Bun.
-  --without-sqlite    Skip SQLite (installed by default).
+  --with-sqlite       Install SQLite via conda.
   --with-postgresql   Install PostgreSQL via conda.
   -g, --global        Install the selected toolchains globally instead of locally.
   -y, --yes           Accept the listed commands without prompting.
@@ -57,7 +57,7 @@ while [ "$#" -gt 0 ]; do
     --with-node-npm) with_node_npm=true ;;
     --with-node-pnpm) with_node_pnpm=true ;;
     --with-bun) with_bun=true ;;
-    --without-sqlite) without_sqlite=true ;;
+    --with-sqlite) with_sqlite=true ;;
     --with-postgresql) with_postgresql=true ;;
     -y|--yes) assume_yes=true ;;
     -h|--help) usage; exit 0 ;;
@@ -165,7 +165,7 @@ if [ "$with_bun" = true ]; then
   print_use "bun@$bun_version"
 fi
 
-if [ "$without_sqlite" = false ]; then
+if [ "$with_sqlite" = true ]; then
   print_use "conda:sqlite@$sqlite_version"
 fi
 
@@ -205,7 +205,7 @@ if [ "$with_bun" = true ]; then
   use_tool "bun@$bun_version"
 fi
 
-if [ "$without_sqlite" = false ]; then
+if [ "$with_sqlite" = true ]; then
   use_tool "conda:sqlite@$sqlite_version"
 fi
 

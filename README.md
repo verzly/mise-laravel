@@ -162,20 +162,20 @@ mise stores one installation per resolved version. "Local" means the version req
 
 ```sh
 # Example: PHP 8.5 + Node.js/npm
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
 
 # Example: Rust + Node.js/npm
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-sqlite
 ```
 
 #### Windows PowerShell
 
 ```powershell
 # Example: PHP 8.5 + Node.js/npm
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
 
 # Example: Rust + Node.js/npm
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithSqlite
 ```
 
 Append the flags for the toolchain you need:
@@ -197,7 +197,7 @@ Append the flags for the toolchain you need:
 
 Add `-g` / `-Global` to install the optional toolchain globally instead of in the current directory.
 
-SQLite is installed via `conda:sqlite` by default. Add `--with-postgresql` / `-WithPostgresql` to install PostgreSQL too, or `--without-sqlite` / `-WithoutSqlite` to skip SQLite.
+SQLite and PostgreSQL are optional. The example commands include SQLite; add `--with-postgresql` / `-WithPostgresql` for PostgreSQL, or omit `--with-sqlite` / `-WithSqlite` to skip SQLite.
 
 If mise is missing, `install/install.sh` offers the official `curl -fsSL https://mise.run | sh` installer, and `install/install.ps1` offers `irm https://mise.run/powershell | iex`. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
