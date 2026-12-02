@@ -27,8 +27,6 @@ Install multiple CLI versions side by side, switch between them globally or per 
   - [Laravel for PHP](#laravel-for-php)
   - [Laravel for Rust](#laravel-for-rust)
   - [Node.js and package managers](#nodejs-and-package-managers)
-  - [Version management](#version-management)
-  - [Project configuration](#project-configuration)
   - [PATH conflicts](#path-conflicts)
 - [Debugging](#debugging)
   - [Version cache](#version-cache)
@@ -342,33 +340,6 @@ pnpm run build
 ```
 
 Replace `pnpm` with `bun` when using Bun. Laravel for Rust also requires Node.js; install it with the commands above, then use pnpm or bun for the generated project's frontend commands.
-
-### Version management
-
-Multiple CLI versions can coexist without overwriting each other.
-
-```sh
-mise install laravel@0.3.0
-mise install laravel@0.3.0-rc.1
-
-mise exec laravel@0.3.0 -- laravel --version
-mise exec laravel@0.3.0-rc.1 -- laravel --version
-
-# Remove one version
-mise uninstall laravel@0.3.0-rc.1
-```
-
-### Project configuration
-
-```toml
-[plugins]
-laravel = "https://github.com/verzly/mise-laravel#latest"
-
-[tools]
-laravel = "0.3.0"
-```
-
-Then run `mise install` in the project. The project pin overrides the global selection while the directory is active.
 
 ### PATH conflicts
 
