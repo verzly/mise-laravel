@@ -149,20 +149,27 @@ The Laravel CLI is always added to the global mise config with `auto_update` ena
 #### Linux and macOS
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s --
+# Example: PHP 8 + Node.js/npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm
+
+# Example: Rust + Node.js/npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm
 ```
 
 #### Windows PowerShell
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1)))
+# Example: PHP 8 + Node.js/npm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm
+
+# Example: Rust + Node.js/npm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm
 ```
 
 Append the flags for the toolchain you need:
 
 | Toolchain | Linux/macOS flags | Windows flags |
 |---|---|---|
-| Laravel CLI only | *(none)* | *(none)* |
 | PHP 8 | `--for-php` | `-ForPhp` |
 | PHP 8 + Node.js/npm | `--for-php --with-node-npm` | `-ForPhp -WithNodeNpm` |
 | PHP 8 + Node.js/pnpm | `--for-php --with-node-pnpm` | `-ForPhp -WithNodePnpm` |
