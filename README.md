@@ -185,25 +185,51 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 <summary><strong>Starting from zero: no Laravel project yet</strong></summary>
 
 >
-> First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+> First `cd ~` to start in your home folder (on Windows this is `C:\Users\<your-name>`), then `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
 >
 > PHP application:
 >
 > ```sh
+> cd ~
+>
+> # cd into the folder where you keep your projects
+>
+> # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
 > curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+>
+> # Create a new Laravel PHP application
 > laravel new example-app
+>
+> # Move the generated mise.toml into the application
 > cp mise.toml ./example-app/mise.toml
+>
+> # Enter the application directory
 > cd example-app
+>
+> # Start the development server
 > composer run dev
 > ```
 >
 > Laravel for Rust application (PostgreSQL by default):
 >
 > ```sh
+> cd ~
+>
+> # cd into the folder where you keep your projects
+>
+> # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
 > curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
+>
+> # Create a new Laravel for Rust application
 > laravel new rust-api-demo --rust
+>
+> # Move the generated mise.toml into the application
 > cp mise.toml ./rust-api-demo/mise.toml
+>
+> # Enter the application directory
 > cd rust-api-demo
+>
+> # Start the development server
 > laravel dev
 > ```
 >
@@ -225,25 +251,51 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 <summary><strong>Starting from zero: no Laravel project yet</strong></summary>
 
 >
-> First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+> First `cd ~` to start in your home folder (on Windows this is `C:\Users\<your-name>`), then `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
 >
 > PHP application:
 >
 > ```powershell
+> cd ~
+>
+> # cd into the folder where you keep your projects
+>
+> # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
 > & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+>
+> # Create a new Laravel PHP application
 > laravel new example-app
+>
+> # Move the generated mise.toml into the application
 > Copy-Item mise.toml .\example-app\mise.toml
+>
+> # Enter the application directory
 > cd example-app
+>
+> # Start the development server
 > composer run dev
 > ```
 >
 > Laravel for Rust application (PostgreSQL by default):
 >
 > ```powershell
+> cd ~
+>
+> # cd into the folder where you keep your projects
+>
+> # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
 > & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
+>
+> # Create a new Laravel for Rust application
 > laravel new rust-api-demo --rust
+>
+> # Move the generated mise.toml into the application
 > Copy-Item mise.toml .\rust-api-demo\mise.toml
+>
+> # Enter the application directory
 > cd rust-api-demo
+>
+> # Start the development server
 > laravel dev
 > ```
 >
@@ -318,6 +370,7 @@ mise use -g --tool-option auto_update=true laravel@latest
 > Use these commands only when you need to inspect available releases, pin an exact version, or test a prerelease.
 >
 > ```sh
+>
 > # List stable Laravel CLI versions
 > mise ls-remote laravel
 >
