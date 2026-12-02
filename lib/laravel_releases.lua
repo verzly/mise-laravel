@@ -73,7 +73,7 @@ end
 --- Fetches every published release from the GitHub API.
 --- @param http table
 --- @return table
-function M.fetch_releases(http)
+function M.fetch_releases(http, allow_failure)
     local json = require("json")
     local releases = {}
     local seen = {}
@@ -84,7 +84,13 @@ function M.fetch_releases(http)
         pages = pages + 1
         local response = http.get({ url = url, headers = M.headers() })
 
+        if response == nil then
+            if allow_failure then return nil end
+            error("Failed to fetch Laravel CLI releases.")
+        end
+
         if response.status_code ~= 200 then
+            if allow_failure then return nil end
             local hint = ""
             if response.status_code == 403 or response.status_code == 429 then
                 hint = " GitHub API rate limit reached; set GITHUB_TOKEN or MISE_GITHUB_TOKEN and retry."
@@ -96,6 +102,7 @@ function M.fetch_releases(http)
         local ok, page = pcall(json.decode, response.body)
 
         if not ok or type(page) ~= "table" then
+            if allow_failure then return nil end
             error("Failed to parse the Laravel CLI release response from GitHub.")
         end
 

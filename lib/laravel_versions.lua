@@ -225,6 +225,34 @@ end
 --- Returns available records sorted newest first, as the Available hook expects.
 --- @param records table
 --- @return table
+function M.merge(preferred, fallback)
+    local merged = {}
+    local seen = {}
+
+    local function add(records)
+        for _, record in ipairs(records) do
+            local version = type(record) == "table" and record.version or record
+            version = M.normalize(version)
+
+            if version ~= nil and not seen[version] then
+                seen[version] = true
+                if type(record) == "table" then
+                    local copy = {}
+                    for key, value in pairs(record) do copy[key] = value end
+                    copy.version = version
+                    merged[#merged + 1] = copy
+                else
+                    merged[#merged + 1] = { version = version }
+                end
+            end
+        end
+    end
+
+    add(preferred or {})
+    add(fallback or {})
+    return merged
+end
+
 function M.sort_desc(records)
     table.sort(records, function(left, right)
         return M.compare(left.version or left, right.version or right) > 0
