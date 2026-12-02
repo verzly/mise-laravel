@@ -20,14 +20,13 @@ Install multiple CLI versions side by side, switch between them globally or per 
 - [Get started](#get-started)
   - [Install mise](#install-mise)
   - [Install the plugin](#install-the-plugin)
+  - [Full setup from zero](#full-setup-from-zero)
   - [Up-to-date](#up-to-date)
 - [Usage](#usage)
   - [Laravel CLI](#laravel-cli)
   - [Laravel for PHP](#laravel-for-php)
   - [Laravel for Rust](#laravel-for-rust)
   - [Node.js and package managers](#nodejs-and-package-managers)
-  - [Version management](#version-management)
-  - [Project configuration](#project-configuration)
   - [PATH conflicts](#path-conflicts)
 - [Debugging](#debugging)
   - [Version cache](#version-cache)
@@ -134,10 +133,194 @@ laravel --version
 > [!NOTE]
 > Until the first tagged plugin release is published, install from `#master` instead of `#latest`. The `latest`, `vX`, and `vX.Y` channel tags are created by the release workflow.
 
-Once the plugin is installed, [start managing CLI versions](#usage).
+Once the plugin is installed, continue with [usage](#usage) or [up-to-date](#up-to-date).
 
 > [!TIP]
 > For reproducible environments, pin both the plugin release and the Laravel CLI version. Plugin releases and Laravel CLI releases are independent.
+
+### Full setup from zero
+
+`install/install.sh` and `install/install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
+
+The Laravel CLI is always added to the global mise config with `auto_update` enabled; a project-local Laravel CLI has no practical benefit. Flags can be combined, but `-g` / `--global` is all-or-nothing: it applies to every selected optional toolchain. Without it, all optional tools are written to the nearest project config in the current directory.
+
+<details>
+<summary><strong>New to mise? What "local" means and how many copies are installed</strong></summary>
+
+>
+> mise stores one installation per resolved version. "Local" means the version request is written to the nearest `mise.toml` in the current directory; it does not copy the tool into the project. The binary stays in mise's shared data directory.
+>
+> - Different projects can use different versions at the same time. mise selects the version from each project's `mise.toml`, so both versions remain installed.
+> - If every project requests `php@8.5`, they share one resolved PHP 8.5 installation. After `mise upgrade php` (or a global `auto_update` setting), a newer PHP 8.5 patch replaces the active one and every project using `php@8.5` switches to that patch.
+> - A project pinned to an exact patch, such as `php@8.5.2`, does not move. Old versions may remain on disk until `mise prune` removes unused ones.
+> - The Laravel CLI is installed globally because every project can share it.
+>
+</details>
+
+<details>
+<summary><strong>Where is mise.toml created, and can I move it?</strong></summary>
+
+>
+> Without `-g` / `-Global`, the installer writes tool requests to the nearest project `mise.toml`. If no project config exists, it creates `mise.toml` in the directory where you ran the command.
+>
+> The file is portable. If you ran the installer before creating your Laravel project, move `mise.toml` into the Laravel project root. From then on, its versions apply in that root and every subdirectory.
+>
+> For example, your global config may pin `php@8.1` for an older project, while the new Laravel project's `mise.toml` requests `php@8.5`. Running `php` inside the Laravel project uses 8.5; outside it, the global 8.1 remains active.
+>
+> With `-g` / `-Global`, no project `mise.toml` is created. The requests go to the global mise config: `~/.config/mise/config.toml` (`%USERPROFILE%\.config\mise\config.toml` on Windows). The Laravel CLI is always written there.
+>
+</details>
+
+#### Linux and macOS
+
+```sh
+# Example: PHP 8.5 + Node.js/npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+
+# Example: Rust + Node.js/npm
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-sqlite
+```
+
+<details>
+<summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
+>
+> First `cd ~` to start in your home folder (on Windows this is `C:\Users\<your-name>`), then `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+>
+> PHP application:
+>
+> ```sh
+> # cd into the folder where you keep your projects
+> cd ~
+>
+> # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
+> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+>
+> # Create a new Laravel PHP application
+> laravel new example-app
+>
+> # Move the generated mise.toml into the application
+> cp mise.toml ./example-app/mise.toml
+>
+> # Enter the application directory
+> cd example-app
+>
+> # Start the development server
+> composer run dev
+> ```
+>
+> Laravel for Rust application (PostgreSQL by default):
+>
+> ```sh
+> # cd into the folder where you keep your projects
+> cd ~
+>
+> # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
+> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
+>
+> # Create a new Laravel for Rust application
+> laravel new rust-api-demo --rust
+>
+> # Move the generated mise.toml into the application
+> cp mise.toml ./rust-api-demo/mise.toml
+>
+> # Enter the application directory
+> cd rust-api-demo
+>
+> # Start the development server
+> laravel dev
+> ```
+>
+> Open a new terminal if `laravel` is not on PATH yet, or prefix the Laravel commands with `mise exec --`.
+>
+</details>
+
+#### Windows PowerShell
+
+```powershell
+# Example: PHP 8.5 + Node.js/npm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+
+# Example: Rust + Node.js/npm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithSqlite
+```
+
+<details>
+<summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
+>
+> First `cd ~` to start in your home folder (on Windows this is `C:\Users\<your-name>`), then `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+>
+> PHP application:
+>
+> ```powershell
+> # cd into the folder where you keep your projects
+> cd ~
+>
+> # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+>
+> # Create a new Laravel PHP application
+> laravel new example-app
+>
+> # Move the generated mise.toml into the application
+> Copy-Item mise.toml .\example-app\mise.toml
+>
+> # Enter the application directory
+> cd example-app
+>
+> # Start the development server
+> composer run dev
+> ```
+>
+> Laravel for Rust application (PostgreSQL by default):
+>
+> ```powershell
+> # cd into the folder where you keep your projects
+> cd ~
+>
+> # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
+>
+> # Create a new Laravel for Rust application
+> laravel new rust-api-demo --rust
+>
+> # Move the generated mise.toml into the application
+> Copy-Item mise.toml .\rust-api-demo\mise.toml
+>
+> # Enter the application directory
+> cd rust-api-demo
+>
+> # Start the development server
+> laravel dev
+> ```
+>
+> Open a new terminal if `laravel` is not on PATH yet, or prefix the Laravel commands with `mise exec --`.
+>
+</details>
+
+Append the flags for the toolchain you need:
+
+| Toolchain | Linux/macOS flags | Windows flags |
+|---|---|---|
+| PHP 8.5 | `--for-php` | `-ForPhp` |
+| PHP 8.5 + Node.js/npm | `--for-php --with-node-npm` | `-ForPhp -WithNodeNpm` |
+| PHP 8.5 + Node.js/pnpm | `--for-php --with-node-pnpm` | `-ForPhp -WithNodePnpm` |
+| PHP 8.5 + Bun | `--for-php --with-bun` | `-ForPhp -WithBun` |
+| Rust | `--for-rust` | `-ForRust` |
+| Rust + Node.js/npm | `--for-rust --with-node-npm` | `-ForRust -WithNodeNpm` |
+| Rust + Node.js/pnpm | `--for-rust --with-node-pnpm` | `-ForRust -WithNodePnpm` |
+| Rust + Node.js/Bun | `--for-rust --with-node-npm --with-bun` | `-ForRust -WithNodeNpm -WithBun` |
+| PHP 8.5 + Rust | `--for-both` | `-ForBoth` |
+| PHP 8.5 + Rust + Node.js/npm | `--for-both --with-node-npm` | `-ForBoth -WithNodeNpm` |
+| PHP 8.5 + Rust + Node.js/pnpm | `--for-both --with-node-pnpm` | `-ForBoth -WithNodePnpm` |
+| PHP 8.5 + Rust + Node.js/Bun | `--for-both --with-node-npm --with-bun` | `-ForBoth -WithNodeNpm -WithBun` |
+
+Add `-g` / `-Global` to install the optional toolchain globally instead of in the current directory.
+
+SQLite and PostgreSQL are optional. The example commands include SQLite; add `--with-postgresql` / `-WithPostgresql` for PostgreSQL, or omit `--with-sqlite` / `-WithSqlite` to skip SQLite.
+
+If mise is missing, `install/install.sh` offers the official `curl -fsSL https://mise.run | sh` installer, and `install/install.ps1` offers `irm https://mise.run/powershell | iex`. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
 ### Up-to-date
 
@@ -170,43 +353,55 @@ After installing the plugin, mise can install tools named `laravel` from the off
 
 ### Laravel CLI
 
+Most setups should install the latest stable CLI globally and let mise keep it current:
+
 ```sh
-# List stable Laravel CLI versions
-mise ls-remote laravel
-
-# List stable versions plus prereleases
-mise ls-remote --prerelease laravel
-
-# Print the latest stable version
-mise latest laravel
-
-# Check installed versions
-mise ls laravel
-
-# Latest stable version
-mise use laravel@latest
-
-# Latest patch in a major or minor series
-mise use laravel@0
-mise use laravel@0.3
-
-# Exact version
-mise use laravel@0.3.0
-
-# Exact prerelease
-mise use laravel@0.3.0-rc.1
-
-# Check the active version
-laravel --version
+mise use -g --tool-option auto_update=true laravel@latest
 ```
+
+<details>
+<summary>Prereleases, exact versions, and version listing</summary>
+
+>
+> Use these commands only when you need to inspect available releases, pin an exact version, or test a prerelease.
+>
+> ```sh
+>
+> # List stable Laravel CLI versions
+> mise ls-remote laravel
+>
+> # List stable versions plus prereleases
+> mise ls-remote --prerelease laravel
+>
+> # Print the latest stable version
+> mise latest laravel
+>
+> # Check installed versions
+> mise ls laravel
+>
+> # Latest patch in a major or minor series
+> mise use laravel@0
+> mise use laravel@0.3
+>
+> # Exact version
+> mise use laravel@0.3.0
+>
+> # Exact prerelease
+> mise use laravel@0.3.0-rc.1
+>
+> # Check the active version
+> laravel --version
+> ```
+>
+</details>
 
 ### Laravel for PHP
 
-The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8 runtime before creating the project:
+The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8.5 runtime before creating the project:
 
 ```sh
 mise plugins install php https://github.com/verzly/mise-php#latest
-mise use -g php@8
+mise use -g php@8.5
 php --version
 
 mise exec -- laravel new example-app --php
@@ -214,12 +409,14 @@ mise exec -- laravel new example-app --php
 
 Composer, Node.js, and database tooling remain separate requirements; install them with mise or your normal system tooling.
 
+See the official [Laravel installation guide](https://laravel.com/docs/13.x/installation) for framework prerequisites.
+
 ### Laravel for Rust
 
 Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Install the Rust toolchain before creating the project:
 
 ```sh
-mise use -g rust@latest
+mise use -g rust@stable
 rustc --version
 
 mise exec -- laravel new rust-api-demo --rust
@@ -237,7 +434,7 @@ Install Node.js and one package manager with mise:
 
 ```sh
 # pnpm
-mise use -g node@latest pnpm@latest
+mise use -g node@26 pnpm@latest
 pnpm --version
 
 # OR bun (standalone runtime and package manager)
@@ -255,33 +452,6 @@ pnpm run build
 ```
 
 Replace `pnpm` with `bun` when using Bun. Laravel for Rust also requires Node.js; install it with the commands above, then use pnpm or bun for the generated project's frontend commands.
-
-### Version management
-
-Multiple CLI versions can coexist without overwriting each other.
-
-```sh
-mise install laravel@0.3.0
-mise install laravel@0.3.0-rc.1
-
-mise exec laravel@0.3.0 -- laravel --version
-mise exec laravel@0.3.0-rc.1 -- laravel --version
-
-# Remove one version
-mise uninstall laravel@0.3.0-rc.1
-```
-
-### Project configuration
-
-```toml
-[plugins]
-laravel = "https://github.com/verzly/mise-laravel#latest"
-
-[tools]
-laravel = "0.3.0"
-```
-
-Then run `mise install` in the project. The project pin overrides the global selection while the directory is active.
 
 ### PATH conflicts
 
