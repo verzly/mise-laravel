@@ -5,6 +5,10 @@ plugin="${1:-laravel-dev}"
 version="${2:-0.3.0}"
 repo_root="${3:-$PWD}"
 
+# CI validates the release as soon as it is published, before mise's default
+# minimum_release_age window has elapsed.
+export MISE_MINIMUM_RELEASE_AGE="${MISE_MINIMUM_RELEASE_AGE:-0}"
+
 mise plugins link --force "${plugin}" "${repo_root}"
 
 if ! mise ls-remote --prerelease "${plugin}" | tr -d '\r' | grep -qx "${version}"; then
