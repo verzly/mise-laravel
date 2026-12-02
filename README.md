@@ -1,7 +1,7 @@
 # verzly/mise-laravel
 
 > [!IMPORTANT]
-> `verzly/mise-laravel` manages the standalone **Laravel CLI**, not the Laravel PHP framework, Laravel for Rust, or the legacy Composer-based `laravel/installer`. The CLI version and the framework version are independent.
+> `verzly/mise-laravel` manages the standalone **Laravel CLI**, not the Laravel PHP framework, Laravel for Rust, Laravel for Go, or the legacy Composer-based `laravel/installer`. The CLI version and the framework version are independent.
 >
 > The official Laravel CLI is new. As of 2026-12-02, upstream publishes `0.3.0` (stable) and `0.3.0-rc.1` (prerelease). Install the latest stable release with `laravel@latest`.
 
@@ -26,6 +26,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
   - [Laravel CLI](#laravel-cli)
   - [Laravel for PHP](#laravel-for-php)
   - [Laravel for Rust](#laravel-for-rust)
+  - [Laravel for Go](#laravel-for-go)
   - [Node.js and package managers](#nodejs-and-package-managers)
   - [PATH conflicts](#path-conflicts)
 - [Debugging](#debugging)
@@ -45,7 +46,8 @@ The Laravel CLI is distributed as a standalone native executable. It is separate
 - the legacy Composer package `laravel/installer`, which requires PHP and Composer;
 - the `laravel` command shipped by [Laravel Herd](https://herd.laravel.com/);
 - the Laravel PHP framework version used by an application;
-- the Laravel for Rust framework version used by a Rust application.
+- the Laravel for Rust framework version used by a Rust application;
+- the Laravel for Go framework version used by a Go application.
 
 `verzly/mise-laravel` installs only the official CLI executable from `laravel/cli-releases`. It does not install or modify PHP, Composer, Rust, Node.js, Git, Laravel Herd, or any framework packages.
 
@@ -425,6 +427,21 @@ mise exec -- laravel new rust-api-demo --rust
 The Rust toolchain is not installed by the Laravel CLI plugin itself.
 
 See the official [Laravel for Rust installation guide](https://laravel.com/rust/docs/installation) for framework prerequisites.
+
+### Laravel for Go
+
+Laravel for Go requires Go 1.27 or newer, Node.js, and Git. Install the Go toolchain before creating the project:
+
+```sh
+mise use -g go@1.27
+go version
+
+mise exec -- laravel new go-api-demo --go
+```
+
+The Go toolchain is not installed by the Laravel CLI plugin itself. New Go applications use PostgreSQL by default; run `laravel migrate` in the project directory to create the schema. SQLite and MySQL require changing the driver in `bootstrap/app.go` and running `go mod tidy`.
+
+See the official [Laravel for Go installation guide](https://laravel.com/go/docs/installation) for framework prerequisites.
 
 ### Node.js and package managers
 
