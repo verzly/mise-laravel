@@ -162,19 +162,32 @@ The Laravel CLI is always added to the global mise config with `auto_update` ena
 .\install\install.ps1 -ForPhp -WithNodePnpm -Global
 ```
 
-The named entry points in `starters/` are thin wrappers around the same scripts:
+The named entry points in `starters/` are thin wrappers around the same scripts. Run one without `-g`/`-Global` to install the language toolchains locally in the current directory; the Laravel CLI itself is always installed globally with auto-update.
 
-| Starter | Installs |
-|---|---|
-| `sk-laravel-for-php-with-node-npm` | Laravel CLI, mise-php, PHP 8, Node.js |
-| `sk-laravel-for-php-with-node-pnpm` | Laravel CLI, mise-php, PHP 8, Node.js, pnpm |
-| `sk-laravel-for-php-with-bun` | Laravel CLI, mise-php, PHP 8, Bun |
-| `sk-laravel-for-rust` | Laravel CLI, Rust, Node.js (required by Laravel for Rust) |
+```sh
+# Laravel CLI (global); mise-php, PHP 8, Node.js, npm (local)
+./starters/sk-laravel-for-php-with-node-npm.sh
+
+# Laravel CLI (global); mise-php, PHP 8, Node.js, pnpm (local)
+./starters/sk-laravel-for-php-with-node-pnpm.sh
+
+# Laravel CLI (global); mise-php, PHP 8, Bun (local)
+./starters/sk-laravel-for-php-with-bun.sh
+
+# Laravel CLI (global); Rust, Node.js, npm (local)
+./starters/sk-laravel-for-rust-with-node-npm.sh
+
+# Laravel CLI (global); Rust, Node.js, pnpm (local)
+./starters/sk-laravel-for-rust-with-node-pnpm.sh
+
+# Laravel CLI (global); Rust, Node.js, Bun (local)
+./starters/sk-laravel-for-rust-with-bun.sh
+```
 
 Each starter exists as both `.sh` and `.ps1`; for example:
 
 ```sh
-./starters/sk-laravel-for-php-with-node-pnpm.sh -g
+./starters/sk-laravel-for-php-with-node-pnpm.sh
 ```
 
 To run the shell installer directly from GitHub, pass its arguments after `sh -s --`:
