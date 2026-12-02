@@ -191,7 +191,6 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 >
 > ```sh
 > # cd into the folder where you keep your projects
->
 > cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
@@ -214,7 +213,6 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 >
 > ```sh
 > # cd into the folder where you keep your projects
->
 > cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
@@ -257,7 +255,6 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 >
 > ```powershell
 > # cd into the folder where you keep your projects
->
 > cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
@@ -280,7 +277,6 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 >
 > ```powershell
 > # cd into the folder where you keep your projects
->
 > cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
