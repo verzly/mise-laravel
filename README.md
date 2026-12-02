@@ -25,6 +25,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
   - [Laravel CLI](#laravel-cli)
   - [Laravel for PHP](#laravel-for-php)
   - [Laravel for Rust](#laravel-for-rust)
+  - [Node.js and package managers](#nodejs-and-package-managers)
   - [Version management](#version-management)
   - [Project configuration](#project-configuration)
   - [PATH conflicts](#path-conflicts)
@@ -198,21 +199,59 @@ laravel --version
 
 ### Laravel for PHP
 
-The CLI can create a Laravel PHP application. The application's PHP, Composer, Node.js, and database tooling are separate requirements; install them with mise or your normal system tooling.
+The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8 runtime before creating the project:
 
 ```sh
+mise plugins install php https://github.com/verzly/mise-php#latest
+mise use -g php@8
+php --version
+
 mise exec -- laravel new example-app --php
 ```
 
+Composer, Node.js, and database tooling remain separate requirements; install them with mise or your normal system tooling.
+
 ### Laravel for Rust
 
-Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Those dependencies are not installed by this plugin.
+Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Install the Rust toolchain before creating the project:
 
 ```sh
+mise use -g rust@latest
+rustc --version
+
 mise exec -- laravel new rust-api-demo --rust
 ```
 
+The Rust toolchain is not installed by the Laravel CLI plugin itself.
+
 See the official [Laravel for Rust installation guide](https://laravel.com/rust/docs/installation) for framework prerequisites.
+
+### Node.js and package managers
+
+The Laravel CLI can install and build frontend dependencies through npm using `laravel new ... --npm`. Node.js is required for that path.
+
+Install Node.js and one package manager with mise:
+
+```sh
+# pnpm
+mise use -g node@latest pnpm@latest
+pnpm --version
+
+# OR bun (standalone runtime and package manager)
+mise use -g bun@latest
+bun --version
+```
+
+To use pnpm or bun instead of npm for a new Laravel PHP application, skip the CLI's Node step and run the chosen manager yourself:
+
+```sh
+mise exec -- laravel new example-app --php --no-node
+cd example-app
+pnpm install
+pnpm run build
+```
+
+Replace `pnpm` with `bun` when using Bun. Laravel for Rust also requires Node.js; install it with the commands above, then use pnpm or bun for the generated project's frontend commands.
 
 ### Version management
 
