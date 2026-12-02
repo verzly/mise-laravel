@@ -12,7 +12,7 @@ This Lua jdx/mise plugin uses `hooks/` for entry points and `lib/` for implement
 
 Preserve supported Linux, macOS, and Windows paths, mise hook contracts, and the official upstream release contract. The plugin installs a prebuilt CLI; do not add PHP, Composer, Rust, Cargo, Node.js, or a custom binary build system. Do not execute upstream installer scripts. Verify the published SHA-256 checksum for every download and fail when it is missing or malformed.
 
-Update `README.md` and `docs/upstream-distribution.md` when user-facing behavior or the verified upstream contract changes. Do not claim compatibility that has not been tested.
+Update `README.md` when user-facing behavior or the verified upstream contract changes. Do not claim compatibility that has not been tested.
 
 Version discovery uses the generated `cache` branch (`versions.txt`) and falls back to the GitHub API. The cache workflow must merge complete API responses, never replace valid entries with an incomplete response, and must not mirror binaries.
 

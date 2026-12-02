@@ -62,8 +62,6 @@ The official installer scripts use `cargo-dist` artifacts published on GitHub Re
 
 Every downloaded asset is verified against the SHA-256 checksum published next to it. The official installation scripts are never executed.
 
-See [docs/upstream-distribution.md](docs/upstream-distribution.md) for the verified upstream contract, archive layouts, and known limitations.
-
 ### What the plugin does not do
 
 - It does not manage PHP, Composer, Rust, Cargo, Node.js, or Git.
@@ -327,7 +325,7 @@ lua tests/cache_test.lua
 lua tests/installer_test.lua
 ```
 
-Use Conventional Commits and Keep a Changelog. The release workflow is manual and must be dispatched from the default branch. Do not publish releases without maintainer authorization.
+Use Conventional Commits. The release workflow is manual and must be dispatched from the default branch. Do not publish releases without maintainer authorization.
 
 ## Security
 
