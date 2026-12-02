@@ -1,7 +1,7 @@
 PLUGIN = {}
 
 PLUGIN.name = "laravel"
-PLUGIN.version = "0.0.2"
+PLUGIN.version = "0.1.0"
 PLUGIN.homepage = "https://github.com/verzly/mise-laravel"
 PLUGIN.license = "AGPL-3.0"
 PLUGIN.description = "Laravel CLI version manager plugin for mise (by verzly)"
