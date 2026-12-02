@@ -179,6 +179,35 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-sqlite
 ```
 
+<details>
+<summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
+First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+
+PHP application:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+laravel new example-app
+cp mise.toml ./example-app/mise.toml
+cd example-app
+composer run dev
+```
+
+Laravel for Rust application (PostgreSQL by default):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
+laravel new rust-api-demo --rust
+cp mise.toml ./rust-api-demo/mise.toml
+cd rust-api-demo
+laravel dev
+```
+
+Open a new terminal if `laravel` is not on PATH yet, or prefix the Laravel commands with `mise exec --`.
+
+</details>
+
 #### Windows PowerShell
 
 ```powershell
@@ -188,6 +217,35 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 # Example: Rust + Node.js/npm
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithSqlite
 ```
+
+<details>
+<summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
+First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
+
+PHP application:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+laravel new example-app
+Copy-Item mise.toml .\example-app\mise.toml
+cd example-app
+composer run dev
+```
+
+Laravel for Rust application (PostgreSQL by default):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
+laravel new rust-api-demo --rust
+Copy-Item mise.toml .\rust-api-demo\mise.toml
+cd rust-api-demo
+laravel dev
+```
+
+Open a new terminal if `laravel` is not on PATH yet, or prefix the Laravel commands with `mise exec --`.
+
+</details>
 
 Append the flags for the toolchain you need:
 
