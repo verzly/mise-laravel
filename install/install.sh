@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+MISE_MINIMUM_RELEASE_AGE=0s
+export MISE_MINIMUM_RELEASE_AGE
+
 # Fixed tool versions. Edit these values to change the installed toolchain.
 laravel_version="latest"
 php_version="8.5"

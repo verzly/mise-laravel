@@ -320,7 +320,7 @@ Add `-g` / `-Global` to install the optional toolchain globally instead of in th
 
 SQLite and PostgreSQL are optional. The example commands include SQLite; add `--with-postgresql` / `-WithPostgresql` for PostgreSQL, or omit `--with-sqlite` / `-WithSqlite` to skip SQLite.
 
-If mise is missing, `install/install.sh` offers the official `curl -fsSL https://mise.run | sh` installer, and `install/install.ps1` offers `irm https://mise.run/powershell | iex`. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
+If mise is missing, `install/install.sh` offers the official `curl -fsSL https://mise.run | sh` installer, and `install/install.ps1` offers `irm https://mise.run/powershell | iex`. The scripts never run the upstream Laravel `install.sh` or `install.ps1`. They set `MISE_MINIMUM_RELEASE_AGE=0s` so a release published moments ago can be installed immediately.
 
 ### Up-to-date
 

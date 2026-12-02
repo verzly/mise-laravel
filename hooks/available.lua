@@ -31,19 +31,18 @@ end
 function PLUGIN:Available(ctx)
     local http = require("http")
     local records, cache_error = from_cache(http)
+    local available = releases.fetch_releases(http, true)
 
-    if records ~= nil then
-        return versions.sort_desc(records)
-    end
+    if available == nil or #available == 0 then
+        if records ~= nil then
+            return versions.sort_desc(records)
+        end
 
-    local available = releases.fetch_releases(http)
-
-    if #available == 0 then
         error(
             "No Laravel CLI releases were found at https://github.com/laravel/cli-releases. Cache: "
                 .. tostring(cache_error)
         )
     end
 
-    return versions.sort_desc(available)
+    return versions.sort_desc(versions.merge(available, records))
 end

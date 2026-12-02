@@ -44,4 +44,13 @@ equal(records[1].version, "0.3.0", "sort newest first")
 equal(records[2].version, "0.3.0-rc.1", "sort prerelease after stable")
 equal(records[3].version, "0.2.0", "sort older last")
 
+local merged = versions.merge(
+    { { version = "0.3.1", created_at = "new" } },
+    { { version = "v0.3.0", created_at = "old" }, { version = "0.3.1", created_at = "stale" } }
+)
+equal(#merged, 2, "merge deduplicates versions")
+equal(merged[1].version, "0.3.1", "merge keeps preferred order")
+equal(merged[1].created_at, "new", "merge keeps preferred metadata")
+equal(versions.sort_desc(merged)[1].version, "0.3.1", "merge sorts newest first")
+
 print("versions_test: ok")

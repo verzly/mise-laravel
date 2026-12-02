@@ -45,6 +45,7 @@ $SqliteVersion = 'latest'
 $PostgresqlVersion = 'latest'
 
 $ErrorActionPreference = 'Stop'
+$env:MISE_MINIMUM_RELEASE_AGE = '0s'
 
 function Show-Usage {
     @'
