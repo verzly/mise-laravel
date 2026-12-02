@@ -121,12 +121,15 @@ mise plugins install laravel https://github.com/verzly/mise-laravel#latest
 # Or pin an exact plugin release
 mise plugins install laravel https://github.com/verzly/mise-laravel#v0.1.0
 
-# Install and select the latest stable Laravel CLI globally
-mise use -g laravel@latest
+# Install the latest stable Laravel CLI globally and keep it updated
+mise use -g --tool-option auto_update=true laravel@latest
 
 # Verify
 laravel --version
 ```
+
+> [!TIP]
+> `auto_update` is opt-in and is honored only in the global config. mise checks for a newer Laravel CLI release when the tool runs or when the shell prompt appears, and stays within the `latest` request. Use an interval such as `auto_update=12h` instead of `true` to check less often.
 
 > [!NOTE]
 > Until the first tagged plugin release is published, install from `#master` instead of `#latest`. The `latest`, `vX`, and `vX.Y` channel tags are created by the release workflow.
