@@ -5,6 +5,8 @@
 >
 > The official Laravel CLI is new. As of 2026-12-02, upstream publishes `0.3.0` (stable) and `0.3.0-rc.1` (prerelease). Install the latest stable release with `laravel@latest`.
 
+![verzly-mise-laravel-example](assets/verzly-mise-laravel.gif)
+
 `verzly/mise-laravel` is a [jdx/mise](https://github.com/jdx/mise) plugin that installs and manages the official Laravel CLI on Linux, macOS, and Windows.
 
 Install multiple CLI versions side by side, switch between them globally or per project, and use the same Laravel development tooling across reproducible environments. The plugin downloads prebuilt binaries from the official [`laravel/cli-releases`](https://github.com/laravel/cli-releases) repository; it does not need PHP, Composer, Rust, Cargo, Node.js, or administrator privileges to install the CLI.
