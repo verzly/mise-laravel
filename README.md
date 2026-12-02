@@ -285,7 +285,7 @@ Install Node.js and one package manager with mise:
 
 ```sh
 # pnpm
-mise use -g node@latest pnpm@latest
+mise use -g node@26 pnpm@latest
 pnpm --version
 
 # OR bun (standalone runtime and package manager)

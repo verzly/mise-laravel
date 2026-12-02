@@ -137,11 +137,11 @@ if [ "$for_rust" = true ]; then
 fi
 
 if [ "$with_node_npm" = true ]; then
-  print_use node@latest
+  print_use node@26
 fi
 
 if [ "$with_node_pnpm" = true ]; then
-  print_use node@latest
+  print_use node@26
   print_use pnpm@latest
 fi
 
@@ -169,11 +169,11 @@ if [ "$for_rust" = true ]; then
 fi
 
 if [ "$with_node_npm" = true ]; then
-  use_tool node@latest
+  use_tool node@26
 fi
 
 if [ "$with_node_pnpm" = true ]; then
-  use_tool node@latest
+  use_tool node@26
   use_tool pnpm@latest
 fi
 

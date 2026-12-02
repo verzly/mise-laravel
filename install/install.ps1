@@ -125,11 +125,11 @@ if ($ForRust) {
 }
 
 if ($WithNodeNpm) {
-    $plan += "$usePrefix node@latest"
+    $plan += "$usePrefix node@26"
 }
 
 if ($WithNodePnpm) {
-    $plan += "$usePrefix node@latest"
+    $plan += "$usePrefix node@26"
     $plan += "$usePrefix pnpm@latest"
 }
 
@@ -165,11 +165,11 @@ if ($ForRust) {
 }
 
 if ($WithNodeNpm) {
-    Use-MiseTool -Spec 'node@latest'
+    Use-MiseTool -Spec 'node@26'
 }
 
 if ($WithNodePnpm) {
-    Use-MiseTool -Spec 'node@latest'
+    Use-MiseTool -Spec 'node@26'
     Use-MiseTool -Spec 'pnpm@latest'
 }
 
