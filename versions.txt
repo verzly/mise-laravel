@@ -1,0 +1,4 @@
+# Laravel CLI releases from https://github.com/laravel/cli-releases
+# version<TAB>published_at; the timestamp is optional
+0.3.0	2026-12-01T11:58:14Z
+0.3.0-rc.1	2026-11-30T22:17:35Z
