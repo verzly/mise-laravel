@@ -190,9 +190,9 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > PHP application:
 >
 > ```sh
-> cd ~
->
 > # cd into the folder where you keep your projects
+>
+> cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
 > curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
@@ -213,9 +213,9 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > Laravel for Rust application (PostgreSQL by default):
 >
 > ```sh
-> cd ~
->
 > # cd into the folder where you keep your projects
+>
+> cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
 > curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
@@ -256,9 +256,9 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > PHP application:
 >
 > ```powershell
-> cd ~
->
 > # cd into the folder where you keep your projects
+>
+> cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
 > & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
@@ -279,9 +279,9 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > Laravel for Rust application (PostgreSQL by default):
 >
 > ```powershell
-> cd ~
->
 > # cd into the folder where you keep your projects
+>
+> cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
 > & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
