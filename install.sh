@@ -1,0 +1,190 @@
+#!/bin/sh
+set -eu
+
+global=false
+for_php=false
+for_rust=false
+with_node_npm=false
+with_node_pnpm=false
+with_bun=false
+assume_yes=false
+
+usage() {
+  cat <<'EOF'
+Install the Laravel CLI and optional development tools with mise.
+
+Usage:
+  install.sh [options]
+
+Options:
+  --for-php           Install mise-php and PHP 8 for Laravel for PHP.
+  --for-rust          Install Rust for Laravel for Rust.
+  --for-both          Install both the PHP and Rust toolchains.
+  --with-node-npm     Install Node.js and npm.
+  --with-node-pnpm    Install Node.js and pnpm.
+  --with-bun          Install Bun.
+  -g, --global        Install the selected toolchains globally instead of locally.
+  -y, --yes           Accept the listed commands without prompting.
+  -h, --help          Show this help.
+
+The Laravel CLI is always installed in the global mise config with
+auto_update enabled. Other tools are written to the nearest project config in
+the current directory unless -g is given. Plugin installations are always
+user-level in mise.
+EOF
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -g|--global) global=true ;;
+    --for-php) for_php=true ;;
+    --for-rust) for_rust=true ;;
+    --for-both) for_php=true; for_rust=true ;;
+    --with-node-npm) with_node_npm=true ;;
+    --with-node-pnpm) with_node_pnpm=true ;;
+    --with-bun) with_bun=true ;;
+    -y|--yes) assume_yes=true ;;
+    -h|--help) usage; exit 0 ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+confirm() {
+  prompt=$1
+  reply=""
+
+  if [ "$assume_yes" = true ]; then
+    return 0
+  fi
+
+  if ( : </dev/tty ) 2>/dev/null; then
+    printf '%s' "$prompt" >&2
+    IFS= read -r reply < /dev/tty || reply=""
+  else
+    printf '%s' "$prompt" >&2
+    IFS= read -r reply || reply=""
+  fi
+
+  case "$reply" in
+    y|Y|yes|YES|Yes) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise was not found. It is required to install the Laravel CLI and toolchains." >&2
+  echo "The official installer runs: curl -fsSL https://mise.run | sh" >&2
+  if ! confirm "Install mise now? [y/N] "; then
+    echo "Install mise manually: https://mise.jdx.dev/getting-started.html" >&2
+    exit 1
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "curl is required to install mise automatically." >&2
+    exit 1
+  fi
+  curl -fsSL https://mise.run | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  if ! command -v mise >/dev/null 2>&1; then
+    echo "mise was installed but the mise command is not on PATH." >&2
+    echo "Open a new shell or add ~/.local/bin to PATH, then rerun this script." >&2
+    exit 1
+  fi
+fi
+
+install_plugin() {
+  plugin_name=$1
+  plugin_url=$2
+
+  if ! mise plugins ls | grep -qx "$plugin_name"; then
+    mise plugins install "$plugin_name" "$plugin_url"
+  fi
+}
+
+use_tool() {
+  tool_spec=$1
+
+  if [ "$global" = true ]; then
+    mise use -g "$tool_spec"
+  else
+    mise use "$tool_spec"
+  fi
+}
+
+print_use() {
+  if [ "$global" = true ]; then
+    echo "  mise use -g $1"
+  else
+    echo "  mise use $1"
+  fi
+}
+
+echo "The following mise commands will run:"
+echo "  mise plugins install laravel https://github.com/verzly/mise-laravel#latest (only if missing)"
+echo "  mise use -g --tool-option auto_update=true laravel@latest"
+
+if [ "$for_php" = true ]; then
+  echo "  mise plugins install php https://github.com/verzly/mise-php#latest (only if missing)"
+  print_use php@8
+fi
+
+if [ "$for_rust" = true ]; then
+  print_use rust@latest
+fi
+
+if [ "$with_node_npm" = true ]; then
+  print_use node@latest
+fi
+
+if [ "$with_node_pnpm" = true ]; then
+  print_use node@latest
+  print_use pnpm@latest
+fi
+
+if [ "$with_bun" = true ]; then
+  print_use bun@latest
+fi
+
+echo
+
+if ! confirm "Proceed? [y/N] "; then
+  echo "Aborted." >&2
+  exit 1
+fi
+
+install_plugin laravel "https://github.com/verzly/mise-laravel#latest"
+mise use -g --tool-option auto_update=true laravel@latest
+
+if [ "$for_php" = true ]; then
+  install_plugin php "https://github.com/verzly/mise-php#latest"
+  use_tool php@8
+fi
+
+if [ "$for_rust" = true ]; then
+  use_tool rust@latest
+fi
+
+if [ "$with_node_npm" = true ]; then
+  use_tool node@latest
+fi
+
+if [ "$with_node_pnpm" = true ]; then
+  use_tool node@latest
+  use_tool pnpm@latest
+fi
+
+if [ "$with_bun" = true ]; then
+  use_tool bun@latest
+fi
+
+echo
+echo "Laravel CLI installed."
+if [ "$global" = true ]; then
+  echo "Verify with: laravel --version"
+else
+  echo "Verify with: mise exec -- laravel --version"
+fi

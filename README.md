@@ -20,6 +20,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
 - [Get started](#get-started)
   - [Install mise](#install-mise)
   - [Install the plugin](#install-the-plugin)
+  - [Install script](#install-script)
   - [Up-to-date](#up-to-date)
 - [Usage](#usage)
   - [Laravel CLI](#laravel-cli)
@@ -138,6 +139,51 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 
 > [!TIP]
 > For reproducible environments, pin both the plugin release and the Laravel CLI version. Plugin releases and Laravel CLI releases are independent.
+
+### Install script
+
+`install.sh` and `install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
+
+The Laravel CLI is always added to the global mise config with `auto_update` enabled. `-g` / `--global` applies to the optional runtime and Node.js tools; without it, those tools are written to the nearest project config in the current directory.
+
+```sh
+# Laravel CLI global; PHP and pnpm local to the current project
+./install.sh --for-php --with-node-pnpm
+
+# Also install PHP and pnpm globally
+./install.sh --for-php --with-node-pnpm -g
+```
+
+```powershell
+# Laravel CLI global; PHP and pnpm local to the current project
+.\install.ps1 -ForPhp -WithNodePnpm
+
+# Also install PHP and pnpm globally
+.\install.ps1 -ForPhp -WithNodePnpm -Global
+```
+
+The named entry points in `starters/` are thin wrappers around the same scripts:
+
+| Starter | Installs |
+|---|---|
+| `sk-laravel-for-php-with-node-npm` | Laravel CLI, mise-php, PHP 8, Node.js |
+| `sk-laravel-for-php-with-node-pnpm` | Laravel CLI, mise-php, PHP 8, Node.js, pnpm |
+| `sk-laravel-for-php-with-bun` | Laravel CLI, mise-php, PHP 8, Bun |
+| `sk-laravel-for-rust` | Laravel CLI, Rust, Node.js (required by Laravel for Rust) |
+
+Each starter exists as both `.sh` and `.ps1`; for example:
+
+```sh
+./starters/sk-laravel-for-php-with-node-pnpm.sh -g
+```
+
+To run the shell installer directly from GitHub, pass its arguments after `sh -s --`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install.sh | sh -s -- --for-php --with-node-pnpm
+```
+
+If `install.sh` cannot find mise, it offers to run the official `curl -fsSL https://mise.run | sh` installer. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
 ### Up-to-date
 
