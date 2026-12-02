@@ -146,10 +146,22 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 
 The Laravel CLI is always added to the global mise config with `auto_update` enabled; a project-local Laravel CLI has no practical benefit. Flags can be combined, but `-g` / `--global` is all-or-nothing: it applies to every selected optional toolchain. Without it, all optional tools are written to the nearest project config in the current directory.
 
+<details>
+<summary><strong>New to mise? What "local" means and how many copies are installed</strong></summary>
+
+mise stores one installation per resolved version. "Local" means the version request is written to the nearest `mise.toml` in the current directory; it does not copy the tool into the project. The binary stays in mise's shared data directory.
+
+- Different projects can use different versions at the same time. mise selects the version from each project's `mise.toml`, so both versions remain installed.
+- If every project requests `php@8.5`, they share one resolved PHP 8.5 installation. After `mise upgrade php` (or a global `auto_update` setting), a newer PHP 8.5 patch replaces the active one and every project using `php@8.5` switches to that patch.
+- A project pinned to an exact patch, such as `php@8.5.2`, does not move. Old versions may remain on disk until `mise prune` removes unused ones.
+- The Laravel CLI is installed globally because every project can share it.
+
+</details>
+
 #### Linux and macOS
 
 ```sh
-# Example: PHP 8 + Node.js/npm
+# Example: PHP 8.5 + Node.js/npm
 curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm
 
 # Example: Rust + Node.js/npm
@@ -159,7 +171,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 #### Windows PowerShell
 
 ```powershell
-# Example: PHP 8 + Node.js/npm
+# Example: PHP 8.5 + Node.js/npm
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm
 
 # Example: Rust + Node.js/npm
@@ -170,18 +182,18 @@ Append the flags for the toolchain you need:
 
 | Toolchain | Linux/macOS flags | Windows flags |
 |---|---|---|
-| PHP 8 | `--for-php` | `-ForPhp` |
-| PHP 8 + Node.js/npm | `--for-php --with-node-npm` | `-ForPhp -WithNodeNpm` |
-| PHP 8 + Node.js/pnpm | `--for-php --with-node-pnpm` | `-ForPhp -WithNodePnpm` |
-| PHP 8 + Bun | `--for-php --with-bun` | `-ForPhp -WithBun` |
+| PHP 8.5 | `--for-php` | `-ForPhp` |
+| PHP 8.5 + Node.js/npm | `--for-php --with-node-npm` | `-ForPhp -WithNodeNpm` |
+| PHP 8.5 + Node.js/pnpm | `--for-php --with-node-pnpm` | `-ForPhp -WithNodePnpm` |
+| PHP 8.5 + Bun | `--for-php --with-bun` | `-ForPhp -WithBun` |
 | Rust | `--for-rust` | `-ForRust` |
 | Rust + Node.js/npm | `--for-rust --with-node-npm` | `-ForRust -WithNodeNpm` |
 | Rust + Node.js/pnpm | `--for-rust --with-node-pnpm` | `-ForRust -WithNodePnpm` |
 | Rust + Node.js/Bun | `--for-rust --with-node-npm --with-bun` | `-ForRust -WithNodeNpm -WithBun` |
-| PHP 8 + Rust | `--for-both` | `-ForBoth` |
-| PHP 8 + Rust + Node.js/npm | `--for-both --with-node-npm` | `-ForBoth -WithNodeNpm` |
-| PHP 8 + Rust + Node.js/pnpm | `--for-both --with-node-pnpm` | `-ForBoth -WithNodePnpm` |
-| PHP 8 + Rust + Node.js/Bun | `--for-both --with-node-npm --with-bun` | `-ForBoth -WithNodeNpm -WithBun` |
+| PHP 8.5 + Rust | `--for-both` | `-ForBoth` |
+| PHP 8.5 + Rust + Node.js/npm | `--for-both --with-node-npm` | `-ForBoth -WithNodeNpm` |
+| PHP 8.5 + Rust + Node.js/pnpm | `--for-both --with-node-pnpm` | `-ForBoth -WithNodePnpm` |
+| PHP 8.5 + Rust + Node.js/Bun | `--for-both --with-node-npm --with-bun` | `-ForBoth -WithNodeNpm -WithBun` |
 
 Add `-g` / `-Global` to install the optional toolchain globally instead of in the current directory.
 
@@ -252,11 +264,11 @@ laravel --version
 
 ### Laravel for PHP
 
-The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8 runtime before creating the project:
+The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8.5 runtime before creating the project:
 
 ```sh
 mise plugins install php https://github.com/verzly/mise-php#latest
-mise use -g php@8
+mise use -g php@8.5
 php --version
 
 mise exec -- laravel new example-app --php
