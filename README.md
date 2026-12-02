@@ -31,6 +31,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
 - [Known Issues](#known-issues)
 - [Contributing](#contributing)
 - [Security](#security)
+- [Disclaimer](#disclaimer)
 - [License & Acknowledgments](#license--acknowledgments)
 
 Read on to learn how the plugin maps upstream releases to mise versions and platforms. Or jump straight to [Get started](#get-started) for installation.
@@ -330,6 +331,14 @@ Use Conventional Commits. The release workflow is manual and must be dispatched 
 ## Security
 
 The plugin downloads only from the official `laravel/cli-releases` GitHub releases, verifies the published SHA-256 checksum, and never executes upstream installer scripts. See [SECURITY.md](SECURITY.md) for the vulnerability reporting process and supported versions.
+
+## Disclaimer
+
+`verzly/mise-laravel` is an independent community plugin. It is not affiliated with, endorsed by, or sponsored by the Laravel project or its maintainers.
+
+The name "Laravel" in `mise-laravel` refers only to the official Laravel CLI executable that this plugin installs and manages. It is not used as branding, and the plugin claims no ownership of the Laravel name or marks.
+
+We thank the Laravel team for maintaining the official Laravel CLI and for publishing its release binaries.
 
 ## License & Acknowledgments
 
