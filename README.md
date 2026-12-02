@@ -194,46 +194,44 @@ Add `-g` to any command to install the optional toolchain globally.
 #### Windows PowerShell
 
 ```powershell
-$install = "https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1"
-
 # Laravel CLI only (global)
-& ([scriptblock]::Create((irm $install)))
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1)))
 
 # Laravel CLI + PHP 8 (local)
-& ([scriptblock]::Create((irm $install))) -ForPhp
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp
 
 # Laravel CLI + PHP 8 + Node.js/npm (local)
-& ([scriptblock]::Create((irm $install))) -ForPhp -WithNodeNpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm
 
 # Laravel CLI + PHP 8 + Node.js/pnpm (local)
-& ([scriptblock]::Create((irm $install))) -ForPhp -WithNodePnpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodePnpm
 
 # Laravel CLI + PHP 8 + Bun (local)
-& ([scriptblock]::Create((irm $install))) -ForPhp -WithBun
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithBun
 
 # Laravel CLI + Rust (local)
-& ([scriptblock]::Create((irm $install))) -ForRust
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust
 
 # Laravel CLI + Rust + Node.js/npm (local)
-& ([scriptblock]::Create((irm $install))) -ForRust -WithNodeNpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm
 
 # Laravel CLI + Rust + Node.js/pnpm (local)
-& ([scriptblock]::Create((irm $install))) -ForRust -WithNodePnpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodePnpm
 
 # Laravel CLI + Rust + Node.js/Bun (local)
-& ([scriptblock]::Create((irm $install))) -ForRust -WithNodeNpm -WithBun
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithBun
 
 # Laravel CLI + PHP 8 + Rust (local)
-& ([scriptblock]::Create((irm $install))) -ForBoth
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForBoth
 
 # Laravel CLI + PHP 8 + Rust + Node.js/npm (local)
-& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodeNpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForBoth -WithNodeNpm
 
 # Laravel CLI + PHP 8 + Rust + Node.js/pnpm (local)
-& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodePnpm
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForBoth -WithNodePnpm
 
 # Laravel CLI + PHP 8 + Rust + Node.js/Bun (local)
-& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodeNpm -WithBun
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForBoth -WithNodeNpm -WithBun
 ```
 
 Add `-Global` to any command to install the optional toolchain globally.
