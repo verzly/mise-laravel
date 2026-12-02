@@ -14,6 +14,8 @@ Preserve supported Linux, macOS, and Windows paths, mise hook contracts, and the
 
 Update `README.md` and `docs/upstream-distribution.md` when user-facing behavior or the verified upstream contract changes. Do not claim compatibility that has not been tested.
 
+Version discovery uses the generated `cache` branch (`versions.txt`) and falls back to the GitHub API. The cache workflow must merge complete API responses, never replace valid entries with an incomplete response, and must not mirror binaries.
+
 ## Validation
 
 Run the unit tests and a real installation through an isolated plugin name:
@@ -22,6 +24,7 @@ Run the unit tests and a real installation through an isolated plugin name:
 lua tests/versions_test.lua
 lua tests/platform_test.lua
 lua tests/releases_test.lua
+lua tests/cache_test.lua
 lua tests/installer_test.lua
 
 mise plugins link laravel-dev /path/to/verzly/mise-laravel

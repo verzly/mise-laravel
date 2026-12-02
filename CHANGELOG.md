@@ -13,5 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Global and project-specific CLI version management.
 - Side-by-side installation of multiple CLI versions.
 - Release discovery and SHA-256 verification of published assets.
-- Unit tests for version resolution, platform mapping, and release parsing.
+- Generated `cache` branch for rate-limit-free version discovery, with GitHub API fallback.
+- Unit tests for version resolution, platform mapping, cache parsing, and release parsing.
 - Cross-platform installation smoke tests and a manual release workflow.

@@ -1,0 +1,178 @@
+name: Update Laravel Versions Cache
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cache
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update cache branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up cache branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch origin cache 2>/dev/null || true
+
+          if git ls-remote --exit-code origin cache > /dev/null 2>&1; then
+            git checkout cache
+          else
+            echo "Cache branch does not exist; creating an orphan branch."
+            git checkout --orphan cache
+            git rm -rf . > /dev/null 2>&1 || true
+            git clean -fd > /dev/null 2>&1 || true
+            touch versions.txt
+            git add versions.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: initialize Laravel CLI version cache"
+            git push origin cache
+          fi
+
+      - name: Fetch Laravel CLI releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 << 'PY'
+          import json
+          import os
+          import re
+          import urllib.request
+
+          API = "https://api.github.com/repos/laravel/cli-releases/releases"
+          OUTPUT = "versions.txt"
+          PATTERN = re.compile(r"^v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z][0-9A-Za-z.-]*)?)$")
+
+          def read_existing():
+              if not os.path.exists(OUTPUT):
+                  return {}
+
+              records = {}
+
+              with open(OUTPUT, "r", encoding="utf-8") as handle:
+                  for line in handle:
+                      line = line.strip()
+
+                      if not line or line.startswith("#"):
+                          continue
+
+                      parts = line.split(None, 1)
+                      version = parts[0].lstrip("v")
+
+                      if PATTERN.match(version):
+                          records[version] = parts[1] if len(parts) > 1 else ""
+
+              return records
+
+          def version_key(version):
+              match = re.match(r"^(\d+)\.(\d+)\.(\d+)(?:-(.+))?$", version)
+
+              if not match:
+                  return (0, 0, 0, 0)
+
+              major, minor, patch, prerelease = match.groups()
+
+              if prerelease is None:
+                  return (int(major), int(minor), int(patch), 1)
+
+              identifiers = []
+
+              for identifier in prerelease.split("."):
+                  if identifier.isdigit():
+                      identifiers.append((0, int(identifier), ""))
+                  else:
+                      identifiers.append((1, 0, identifier))
+
+              return (int(major), int(minor), int(patch), 0, tuple(identifiers))
+
+          def fetch_releases():
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "verzly-mise-laravel-cache",
+              }
+              token = os.environ.get("GH_TOKEN")
+
+              if token:
+                  headers["Authorization"] = "Bearer " + token
+
+              fetched = {}
+              page = 1
+
+              while page <= 10:
+                  request = urllib.request.Request(
+                      f"{API}?per_page=100&page={page}",
+                      headers=headers,
+                  )
+
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      batch = json.load(response)
+
+                  if not isinstance(batch, list) or not batch:
+                      break
+
+                  for release in batch:
+                      if release.get("draft") is True:
+                          continue
+
+                      match = PATTERN.match(release.get("tag_name", ""))
+
+                      if match:
+                          fetched[match.group(1)] = release.get("published_at") or ""
+
+                  if len(batch) < 100:
+                      break
+
+                  page += 1
+
+              return fetched
+
+          existing = read_existing()
+          fetched = fetch_releases()
+
+          if not fetched:
+              raise SystemExit("No Laravel CLI releases returned; cache unchanged.")
+
+          merged = dict(existing)
+          merged.update(fetched)
+
+          lines = [
+              "# Laravel CLI releases from https://github.com/laravel/cli-releases",
+              "# version<TAB>published_at; the timestamp is optional",
+          ]
+
+          for version in sorted(merged, key=version_key, reverse=True):
+              created_at = merged[version]
+              lines.append(version + ("\t" + created_at if created_at else ""))
+
+          with open(OUTPUT, "w", encoding="utf-8", newline="\n") as handle:
+              handle.write("\n".join(lines) + "\n")
+
+          print(f"Cached {len(merged)} Laravel CLI versions.")
+          PY
+
+      - name: Commit cache changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add versions.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes; cache is up to date."
+            exit 0
+          fi
+
+          git commit -m "chore: update Laravel CLI version cache"
+          git push origin cache

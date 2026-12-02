@@ -27,6 +27,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
   - [Project configuration](#project-configuration)
   - [PATH conflicts](#path-conflicts)
 - [Debugging](#debugging)
+  - [Version cache](#version-cache)
 - [Known Issues](#known-issues)
 - [Contributing](#contributing)
 - [Security](#security)
@@ -269,12 +270,18 @@ mise doctor
 mise where laravel@0.3.0
 ```
 
-Plugin errors name the requested version, platform, and the upstream URL or checksum that failed. For version discovery failures, set a GitHub token to raise the API rate limit:
+Plugin errors name the requested version, platform, and the upstream URL or checksum that failed. Version discovery normally reads the generated cache branch; if both that branch and the GitHub API fallback fail, set a token to raise the API limit:
 
 ```sh
 export GITHUB_TOKEN=ghp_...
 mise ls-remote laravel
 ```
+
+### Version cache
+
+`hooks/available.lua` reads `versions.txt` from the dedicated [`cache` branch](https://github.com/verzly/mise-laravel/tree/cache). The branch is generated daily by `.github/workflows/cache.yml` and can be refreshed manually with a workflow dispatch.
+
+If the cache branch is missing or empty, the plugin falls back to the GitHub Releases API so a fresh checkout still works. The cache is an index only; binaries are always downloaded from the official release assets and verified by checksum.
 
 ## Known Issues
 
@@ -282,7 +289,7 @@ mise ls-remote laravel
 
 The Laravel CLI is new. Upstream currently publishes one stable release and one prerelease. `laravel@latest` resolves only to a stable release; a prerelease must be requested exactly, for example `laravel@0.3.0-rc.1`. If upstream publishes only prereleases, `latest` fails instead of silently installing one.
 
-The plugin reads the GitHub Releases API directly. GitHub rate limits unauthenticated requests; version listing can fail after repeated calls. Set `GITHUB_TOKEN` or `MISE_GITHUB_TOKEN` to authenticate.
+The plugin reads the generated `cache` branch first, so normal version listing does not consume GitHub API quota. If the cache is unavailable, the API fallback can be rate-limited; set `GITHUB_TOKEN` or `MISE_GITHUB_TOKEN` to authenticate the fallback.
 
 ### Linux glibc requirement
 
@@ -316,6 +323,7 @@ bash .github/scripts/check-laravel-install.sh laravel-dev 0.3.0 "$PWD"
 lua tests/versions_test.lua
 lua tests/platform_test.lua
 lua tests/releases_test.lua
+lua tests/cache_test.lua
 lua tests/installer_test.lua
 ```
 

@@ -21,7 +21,7 @@ If private reporting is unavailable, contact the maintainers through the reposit
 
 ## Installation integrity
 
-The plugin downloads only from the official `laravel/cli-releases` GitHub releases and verifies the SHA-256 checksum published next to each asset. It never executes the upstream installer scripts and does not request elevated privileges.
+The plugin downloads only from the official `laravel/cli-releases` GitHub releases and verifies the SHA-256 checksum published next to each asset. It never executes the upstream installer scripts and does not request elevated privileges. The version cache branch contains release identifiers and timestamps only; it never hosts binaries.
 
 Upstream publishes checksums but no signatures or attestations in the verified release metadata. A checksum detects corrupted or replaced downloads relative to the published value; it does not provide an independent signature chain.
 
