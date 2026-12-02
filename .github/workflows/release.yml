@@ -201,4 +201,6 @@ jobs:
       - name: Update channel tags
         env:
           GH_TOKEN: ${{ env.RELEASE_TOKEN }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_PRERELEASE: ${{ env.PRERELEASE }}
         run: bash .github/scripts/update-channel-tags.sh

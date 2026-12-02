@@ -17,6 +17,11 @@ gh api --paginate \
   --jq '.[] | [.tag_name, (.prerelease | tostring), (.draft | tostring)] | @tsv' \
   > "${releases_file}"
 
+if [ -n "${RELEASE_TAG:-}" ]; then
+  printf 'override\trefs/tags/%s\n' "${RELEASE_TAG}" >> "${refs_file}"
+  printf '%s\t%s\tfalse\n' "${RELEASE_TAG}" "${RELEASE_PRERELEASE:-false}" >> "${releases_file}"
+fi
+
 python3 - "${refs_file}" "${releases_file}" > "${channels_file}" <<'PY'
 import functools
 import re
