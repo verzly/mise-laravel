@@ -196,19 +196,30 @@ laravel --version
 
 ### Laravel for PHP
 
-The CLI can create a Laravel PHP application. The application's PHP, Composer, Node.js, and database tooling are separate requirements; install them with mise or your normal system tooling.
+The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8 runtime before creating the project:
 
 ```sh
+mise plugins install php https://github.com/verzly/mise-php#latest
+mise use -g php@8
+php --version
+
 mise exec -- laravel new example-app --php
 ```
 
+Composer, Node.js, and database tooling remain separate requirements; install them with mise or your normal system tooling.
+
 ### Laravel for Rust
 
-Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Those dependencies are not installed by this plugin.
+Laravel for Rust requires Rust 1.99 or newer, Node.js, and Git. Install the Rust toolchain before creating the project:
 
 ```sh
+mise use -g rust@latest
+rustc --version
+
 mise exec -- laravel new rust-api-demo --rust
 ```
+
+The Rust toolchain is not installed by the Laravel CLI plugin itself.
 
 See the official [Laravel for Rust installation guide](https://laravel.com/rust/docs/installation) for framework prerequisites.
 
