@@ -146,55 +146,97 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 
 The Laravel CLI is always added to the global mise config with `auto_update` enabled. `-g` / `--global` applies to the optional runtime and Node.js tools; without it, those tools are written to the nearest project config in the current directory.
 
-```sh
-# Laravel CLI global; PHP and pnpm local to the current project
-./install/install.sh --for-php --with-node-pnpm
+#### Linux and macOS
 
-# Also install PHP and pnpm globally
-./install/install.sh --for-php --with-node-pnpm -g
+```sh
+# Laravel CLI only (global)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s --
+
+# Laravel CLI + PHP 8 (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php
+
+# Laravel CLI + PHP 8 + Node.js/npm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm
+
+# Laravel CLI + PHP 8 + Node.js/pnpm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-pnpm
+
+# Laravel CLI + PHP 8 + Bun (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-bun
+
+# Laravel CLI + Rust (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust
+
+# Laravel CLI + Rust + Node.js/npm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm
+
+# Laravel CLI + Rust + Node.js/pnpm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-pnpm
+
+# Laravel CLI + Rust + Node.js/Bun (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-bun
+
+# Laravel CLI + PHP 8 + Rust (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-both
+
+# Laravel CLI + PHP 8 + Rust + Node.js/npm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-both --with-node-npm
+
+# Laravel CLI + PHP 8 + Rust + Node.js/pnpm (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-both --with-node-pnpm
+
+# Laravel CLI + PHP 8 + Rust + Node.js/Bun (local)
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-both --with-node-npm --with-bun
 ```
+
+Add `-g` to any command to install the optional toolchain globally.
+
+#### Windows PowerShell
 
 ```powershell
-# Laravel CLI global; PHP and pnpm local to the current project
-.\install\install.ps1 -ForPhp -WithNodePnpm
+$install = "https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1"
 
-# Also install PHP and pnpm globally
-.\install\install.ps1 -ForPhp -WithNodePnpm -Global
+# Laravel CLI only (global)
+& ([scriptblock]::Create((irm $install)))
+
+# Laravel CLI + PHP 8 (local)
+& ([scriptblock]::Create((irm $install))) -ForPhp
+
+# Laravel CLI + PHP 8 + Node.js/npm (local)
+& ([scriptblock]::Create((irm $install))) -ForPhp -WithNodeNpm
+
+# Laravel CLI + PHP 8 + Node.js/pnpm (local)
+& ([scriptblock]::Create((irm $install))) -ForPhp -WithNodePnpm
+
+# Laravel CLI + PHP 8 + Bun (local)
+& ([scriptblock]::Create((irm $install))) -ForPhp -WithBun
+
+# Laravel CLI + Rust (local)
+& ([scriptblock]::Create((irm $install))) -ForRust
+
+# Laravel CLI + Rust + Node.js/npm (local)
+& ([scriptblock]::Create((irm $install))) -ForRust -WithNodeNpm
+
+# Laravel CLI + Rust + Node.js/pnpm (local)
+& ([scriptblock]::Create((irm $install))) -ForRust -WithNodePnpm
+
+# Laravel CLI + Rust + Node.js/Bun (local)
+& ([scriptblock]::Create((irm $install))) -ForRust -WithNodeNpm -WithBun
+
+# Laravel CLI + PHP 8 + Rust (local)
+& ([scriptblock]::Create((irm $install))) -ForBoth
+
+# Laravel CLI + PHP 8 + Rust + Node.js/npm (local)
+& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodeNpm
+
+# Laravel CLI + PHP 8 + Rust + Node.js/pnpm (local)
+& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodePnpm
+
+# Laravel CLI + PHP 8 + Rust + Node.js/Bun (local)
+& ([scriptblock]::Create((irm $install))) -ForBoth -WithNodeNpm -WithBun
 ```
 
-The named entry points in `starters/` are thin wrappers around the same scripts. Run one without `-g`/`-Global` to install the language toolchains locally in the current directory; the Laravel CLI itself is always installed globally with auto-update.
-
-```sh
-# Laravel CLI (global); mise-php, PHP 8, Node.js, npm (local)
-./starters/sk-laravel-for-php-with-node-npm.sh
-
-# Laravel CLI (global); mise-php, PHP 8, Node.js, pnpm (local)
-./starters/sk-laravel-for-php-with-node-pnpm.sh
-
-# Laravel CLI (global); mise-php, PHP 8, Bun (local)
-./starters/sk-laravel-for-php-with-bun.sh
-
-# Laravel CLI (global); Rust, Node.js, npm (local)
-./starters/sk-laravel-for-rust-with-node-npm.sh
-
-# Laravel CLI (global); Rust, Node.js, pnpm (local)
-./starters/sk-laravel-for-rust-with-node-pnpm.sh
-
-# Laravel CLI (global); Rust, Node.js, Bun (local)
-./starters/sk-laravel-for-rust-with-bun.sh
-```
-
-Each starter exists as both `.sh` and `.ps1`; for example:
-
-```sh
-./starters/sk-laravel-for-php-with-node-pnpm.sh
-```
-
-To run the shell installer directly from GitHub, pass its arguments after `sh -s --`:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-php --with-node-pnpm
-```
+Add `-Global` to any command to install the optional toolchain globally.
 
 If `install/install.sh` cannot find mise, it offers to run the official `curl -fsSL https://mise.run | sh` installer. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
