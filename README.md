@@ -146,6 +146,7 @@ The Laravel CLI is always added to the global mise config with `auto_update` ena
 
 <details>
 <summary><strong>New to mise? What "local" means and how many copies are installed</strong></summary>
+
 >
 > mise stores one installation per resolved version. "Local" means the version request is written to the nearest `mise.toml` in the current directory; it does not copy the tool into the project. The binary stays in mise's shared data directory.
 >
@@ -158,6 +159,7 @@ The Laravel CLI is always added to the global mise config with `auto_update` ena
 
 <details>
 <summary><strong>Where is mise.toml created, and can I move it?</strong></summary>
+
 >
 > Without `-g` / `-Global`, the installer writes tool requests to the nearest project `mise.toml`. If no project config exists, it creates `mise.toml` in the directory where you ran the command.
 >
@@ -181,6 +183,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 
 <details>
 <summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
 >
 > First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
 >
@@ -220,6 +223,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 
 <details>
 <summary><strong>Starting from zero: no Laravel project yet</strong></summary>
+
 >
 > First `cd` into the folder where you keep your projects. `laravel new` creates the application in a new subdirectory (`example-app` below; replace it with any name).
 >
@@ -309,6 +313,7 @@ mise use -g --tool-option auto_update=true laravel@latest
 
 <details>
 <summary>Prereleases, exact versions, and version listing</summary>
+
 >
 > Use these commands only when you need to inspect available releases, pin an exact version, or test a prerelease.
 >
