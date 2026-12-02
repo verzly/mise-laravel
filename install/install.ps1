@@ -61,8 +61,30 @@ if ($Help) {
 }
 
 if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
-    Write-Error 'mise is required. Install it from https://mise.jdx.dev/getting-started.html'
-    exit 1
+    Write-Host 'mise was not found. It is required to install the Laravel CLI and toolchains.'
+    Write-Host 'The official installer runs: irm https://mise.run/powershell | iex'
+
+    if (-not $Yes) {
+        $reply = Read-Host 'Install mise now? [y/N]'
+        if ($reply -notmatch '^(?i)y(es)?$') {
+            Write-Host 'Install mise manually: https://mise.jdx.dev/getting-started.html'
+            exit 1
+        }
+    }
+
+    try {
+        Invoke-RestMethod https://mise.run/powershell | Invoke-Expression
+    }
+    catch {
+        Write-Error "Unable to install mise: $($_.Exception.Message)"
+        exit 1
+    }
+
+    $env:Path = "$HOME\.local\bin;$env:Path"
+    if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
+        Write-Error 'mise was installed but the mise command is not on PATH. Open a new shell or add ~\.local\bin to PATH, then rerun this script.'
+        exit 1
+    }
 }
 
 if ($ForBoth) {
