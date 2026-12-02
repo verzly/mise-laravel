@@ -10,6 +10,20 @@ local function resolve_version(plugin, ctx)
         return exact
     end
 
+    local http = require("http")
+
+    if request == "latest" then
+        local latest = releases.fetch_latest(http, true)
+        if latest ~= nil then
+            return latest
+        end
+    elseif request:match("^%d+$") or request:match("^%d+%.%d+$") then
+        local prefixed = releases.fetch_prefix(http, request, versions.include_prereleases(ctx), true)
+        if prefixed ~= nil then
+            return prefixed
+        end
+    end
+
     local available = plugin:Available(ctx or {})
     local resolved = versions.resolve(available, request, versions.include_prereleases(ctx))
 

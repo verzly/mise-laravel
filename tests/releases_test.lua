@@ -33,4 +33,14 @@ equal(
 equal(releases.parse_checksum("not-a-checksum"), nil, "malformed checksum")
 equal(releases.parse_checksum(nil), nil, "missing checksum")
 
+local tags = {
+    { ref = "refs/tags/v0.3.9" },
+    { ref = "refs/tags/v0.4.0" },
+    { ref = "refs/tags/v0.4.1" },
+    { ref = "refs/tags/v0.4.2-rc.1" },
+}
+equal(releases.from_tags(tags, "0.4", false), "0.4.1", "from_tags selects highest stable prefix")
+equal(releases.from_tags(tags, "0.4", true), "0.4.2-rc.1", "from_tags includes prereleases when allowed")
+equal(releases.from_tags(tags, "0.3", false), "0.3.9", "from_tags filters by prefix")
+
 print("releases_test: ok")
