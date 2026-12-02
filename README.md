@@ -20,7 +20,7 @@ Install multiple CLI versions side by side, switch between them globally or per 
 - [Get started](#get-started)
   - [Install mise](#install-mise)
   - [Install the plugin](#install-the-plugin)
-  - [Install script](#install-script)
+  - [Full setup from zero](#full-setup-from-zero)
   - [Up-to-date](#up-to-date)
 - [Usage](#usage)
   - [Laravel CLI](#laravel-cli)
@@ -140,7 +140,7 @@ Once the plugin is installed, [start managing CLI versions](#usage).
 > [!TIP]
 > For reproducible environments, pin both the plugin release and the Laravel CLI version. Plugin releases and Laravel CLI releases are independent.
 
-### Install script
+### Full setup from zero
 
 `install/install.sh` and `install/install.ps1` install the plugin, the Laravel CLI, and an optional development toolchain. Before running any mise command, they print the exact command list and ask for confirmation. Use `-y` / `--yes` (PowerShell: `-Yes`) only after reviewing that list.
 
