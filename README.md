@@ -313,10 +313,14 @@ Append the flags for the toolchain you need:
 | Rust + Node.js/npm | `--for-rust --with-node-npm` | `-ForRust -WithNodeNpm` |
 | Rust + Node.js/pnpm | `--for-rust --with-node-pnpm` | `-ForRust -WithNodePnpm` |
 | Rust + Node.js/Bun | `--for-rust --with-node-npm --with-bun` | `-ForRust -WithNodeNpm -WithBun` |
-| PHP 8.5 + Rust | `--for-both` | `-ForBoth` |
-| PHP 8.5 + Rust + Node.js/npm | `--for-both --with-node-npm` | `-ForBoth -WithNodeNpm` |
-| PHP 8.5 + Rust + Node.js/pnpm | `--for-both --with-node-pnpm` | `-ForBoth -WithNodePnpm` |
-| PHP 8.5 + Rust + Node.js/Bun | `--for-both --with-node-npm --with-bun` | `-ForBoth -WithNodeNpm -WithBun` |
+| Go | `--for-go` | `-ForGo` |
+| Go + Node.js/npm | `--for-go --with-node-npm` | `-ForGo -WithNodeNpm` |
+| Go + Node.js/pnpm | `--for-go --with-node-pnpm` | `-ForGo -WithNodePnpm` |
+| Go + Node.js/Bun | `--for-go --with-node-npm --with-bun` | `-ForGo -WithNodeNpm -WithBun` |
+| PHP 8.5 + Rust + Go | `--for-all` | `-ForAll` |
+| PHP 8.5 + Rust + Go + Node.js/npm | `--for-all --with-node-npm` | `-ForAll -WithNodeNpm` |
+| PHP 8.5 + Rust + Go + Node.js/pnpm | `--for-all --with-node-pnpm` | `-ForAll -WithNodePnpm` |
+| PHP 8.5 + Rust + Go + Node.js/Bun | `--for-all --with-node-npm --with-bun` | `-ForAll -WithNodeNpm -WithBun` |
 
 Add `-g` / `-Global` to install the optional toolchain globally instead of in the current directory.
 

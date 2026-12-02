@@ -9,8 +9,11 @@ param(
     [Alias('for-rust')]
     [switch]$ForRust,
 
-    [Alias('for-both')]
-    [switch]$ForBoth,
+    [Alias('for-go')]
+    [switch]$ForGo,
+
+    [Alias('for-all')]
+    [switch]$ForAll,
 
     [Alias('with-node-npm')]
     [switch]$WithNodeNpm,
@@ -38,6 +41,7 @@ param(
 $LaravelVersion = 'latest'
 $PhpVersion = '8.5'
 $RustVersion = 'stable'
+$GoVersion = '1.27'
 $NodeVersion = '26'
 $PnpmVersion = 'latest'
 $BunVersion = 'latest'
@@ -57,7 +61,8 @@ Usage:
 Options:
   -ForPhp           Install mise-php and PHP for Laravel for PHP.
   -ForRust          Install Rust for Laravel for Rust.
-  -ForBoth          Install both the PHP and Rust toolchains.
+  -ForGo            Install Go for Laravel for Go.
+  -ForAll           Install the PHP, Rust, and Go toolchains.
   -WithNodeNpm      Install Node.js and npm.
   -WithNodePnpm     Install Node.js and pnpm.
   -WithBun          Install Bun.
@@ -106,9 +111,10 @@ if (-not (Get-Command mise -ErrorAction SilentlyContinue)) {
     }
 }
 
-if ($ForBoth) {
+if ($ForAll) {
     $ForPhp = $true
     $ForRust = $true
+    $ForGo = $true
 }
 
 function Test-MisePlugin {
@@ -165,6 +171,10 @@ if ($ForRust) {
     $plan += "$usePrefix rust@$RustVersion"
 }
 
+if ($ForGo) {
+    $plan += "$usePrefix go@$GoVersion"
+}
+
 if ($WithNodeNpm) {
     $plan += "$usePrefix node@$NodeVersion"
 }
@@ -209,6 +219,10 @@ if ($ForPhp) {
 
 if ($ForRust) {
     Use-MiseTool -Spec "rust@$RustVersion"
+}
+
+if ($ForGo) {
+    Use-MiseTool -Spec "go@$GoVersion"
 }
 
 if ($WithNodeNpm) {

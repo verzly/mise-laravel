@@ -8,6 +8,7 @@ export MISE_MINIMUM_RELEASE_AGE
 laravel_version="latest"
 php_version="8.5"
 rust_version="stable"
+go_version="1.27"
 node_version="26"
 pnpm_version="latest"
 bun_version="latest"
@@ -17,6 +18,7 @@ postgresql_version="latest"
 global=false
 for_php=false
 for_rust=false
+for_go=false
 with_node_npm=false
 with_node_pnpm=false
 with_bun=false
@@ -34,7 +36,8 @@ Usage:
 Options:
   --for-php           Install mise-php and PHP for Laravel for PHP.
   --for-rust          Install Rust for Laravel for Rust.
-  --for-both          Install both the PHP and Rust toolchains.
+  --for-go            Install Go for Laravel for Go.
+  --for-all           Install PHP, Rust, and Go toolchains.
   --with-node-npm     Install Node.js and npm.
   --with-node-pnpm    Install Node.js and pnpm.
   --with-bun          Install Bun.
@@ -56,7 +59,8 @@ while [ "$#" -gt 0 ]; do
     -g|--global) global=true ;;
     --for-php) for_php=true ;;
     --for-rust) for_rust=true ;;
-    --for-both) for_php=true; for_rust=true ;;
+    --for-go) for_go=true ;;
+    --for-all) for_php=true; for_rust=true; for_go=true ;;
     --with-node-npm) with_node_npm=true ;;
     --with-node-pnpm) with_node_pnpm=true ;;
     --with-bun) with_bun=true ;;
@@ -155,6 +159,10 @@ if [ "$for_rust" = true ]; then
   print_use "rust@$rust_version"
 fi
 
+if [ "$for_go" = true ]; then
+  print_use "go@$go_version"
+fi
+
 if [ "$with_node_npm" = true ]; then
   print_use "node@$node_version"
 fi
@@ -193,6 +201,10 @@ fi
 
 if [ "$for_rust" = true ]; then
   use_tool "rust@$rust_version"
+fi
+
+if [ "$for_go" = true ]; then
+  use_tool "go@$go_version"
 fi
 
 if [ "$with_node_npm" = true ]; then
