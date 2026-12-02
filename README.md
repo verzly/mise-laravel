@@ -245,6 +245,17 @@ After installing the plugin, mise can install tools named `laravel` from the off
 
 ### Laravel CLI
 
+Most setups should install the latest stable CLI globally and let mise keep it current:
+
+```sh
+mise use -g --tool-option auto_update=true laravel@latest
+```
+
+<details>
+<summary>Prereleases, exact versions, and version listing</summary>
+
+Use these commands only when you need to inspect available releases, pin an exact version, or test a prerelease.
+
 ```sh
 # List stable Laravel CLI versions
 mise ls-remote laravel
@@ -257,9 +268,6 @@ mise latest laravel
 
 # Check installed versions
 mise ls laravel
-
-# Latest stable version
-mise use laravel@latest
 
 # Latest patch in a major or minor series
 mise use laravel@0
@@ -275,6 +283,8 @@ mise use laravel@0.3.0-rc.1
 laravel --version
 ```
 
+</details>
+
 ### Laravel for PHP
 
 The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8.5 runtime before creating the project:
@@ -288,6 +298,8 @@ mise exec -- laravel new example-app --php
 ```
 
 Composer, Node.js, and database tooling remain separate requirements; install them with mise or your normal system tooling.
+
+See the official [Laravel installation guide](https://laravel.com/docs/13.x/installation) for framework prerequisites.
 
 ### Laravel for Rust
 
