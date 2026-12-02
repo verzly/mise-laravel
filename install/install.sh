@@ -1,6 +1,16 @@
 #!/bin/sh
 set -eu
 
+# Fixed tool versions. Edit these values to change the installed toolchain.
+laravel_version="latest"
+php_version="8.5"
+rust_version="stable"
+node_version="26"
+pnpm_version="latest"
+bun_version="latest"
+sqlite_version="latest"
+postgresql_version="latest"
+
 global=false
 for_php=false
 for_rust=false
@@ -19,7 +29,7 @@ Usage:
   install.sh [options]
 
 Options:
-  --for-php           Install mise-php and PHP 8 for Laravel for PHP.
+  --for-php           Install mise-php and PHP for Laravel for PHP.
   --for-rust          Install Rust for Laravel for Rust.
   --for-both          Install both the PHP and Rust toolchains.
   --with-node-npm     Install Node.js and npm.
@@ -131,36 +141,36 @@ print_use() {
 
 echo "The following mise commands will run:"
 echo "  mise plugins install laravel https://github.com/verzly/mise-laravel#latest (only if missing)"
-echo "  mise use -g --tool-option auto_update=true laravel@latest"
+echo "  mise use -g --tool-option auto_update=true laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then
   echo "  mise plugins install php https://github.com/verzly/mise-php#latest (only if missing)"
-  print_use php@8
+  print_use "php@$php_version"
 fi
 
 if [ "$for_rust" = true ]; then
-  print_use rust@stable
+  print_use "rust@$rust_version"
 fi
 
 if [ "$with_node_npm" = true ]; then
-  print_use node@26
+  print_use "node@$node_version"
 fi
 
 if [ "$with_node_pnpm" = true ]; then
-  print_use node@26
-  print_use pnpm@latest
+  print_use "node@$node_version"
+  print_use "pnpm@$pnpm_version"
 fi
 
 if [ "$with_bun" = true ]; then
-  print_use bun@latest
+  print_use "bun@$bun_version"
 fi
 
 if [ "$without_sqlite" = false ]; then
-  print_use conda:sqlite@latest
+  print_use "conda:sqlite@$sqlite_version"
 fi
 
 if [ "$with_postgresql" = true ]; then
-  print_use conda:postgresql@latest
+  print_use "conda:postgresql@$postgresql_version"
 fi
 
 echo
@@ -171,36 +181,36 @@ if ! confirm "Proceed? [y/N] "; then
 fi
 
 install_plugin laravel "https://github.com/verzly/mise-laravel#latest"
-mise use -g --tool-option auto_update=true laravel@latest
+mise use -g --tool-option auto_update=true "laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then
   install_plugin php "https://github.com/verzly/mise-php#latest"
-  use_tool php@8
+  use_tool "php@$php_version"
 fi
 
 if [ "$for_rust" = true ]; then
-  use_tool rust@stable
+  use_tool "rust@$rust_version"
 fi
 
 if [ "$with_node_npm" = true ]; then
-  use_tool node@26
+  use_tool "node@$node_version"
 fi
 
 if [ "$with_node_pnpm" = true ]; then
-  use_tool node@26
-  use_tool pnpm@latest
+  use_tool "node@$node_version"
+  use_tool "pnpm@$pnpm_version"
 fi
 
 if [ "$with_bun" = true ]; then
-  use_tool bun@latest
+  use_tool "bun@$bun_version"
 fi
 
 if [ "$without_sqlite" = false ]; then
-  use_tool conda:sqlite@latest
+  use_tool "conda:sqlite@$sqlite_version"
 fi
 
 if [ "$with_postgresql" = true ]; then
-  use_tool conda:postgresql@latest
+  use_tool "conda:postgresql@$postgresql_version"
 fi
 
 echo

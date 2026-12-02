@@ -34,6 +34,16 @@ param(
     [switch]$Help
 )
 
+# Fixed tool versions. Edit these values to change the installed toolchain.
+$LaravelVersion = 'latest'
+$PhpVersion = '8.5'
+$RustVersion = 'stable'
+$NodeVersion = '26'
+$PnpmVersion = 'latest'
+$BunVersion = 'latest'
+$SqliteVersion = 'latest'
+$PostgresqlVersion = 'latest'
+
 $ErrorActionPreference = 'Stop'
 
 function Show-Usage {
@@ -44,7 +54,7 @@ Usage:
   install.ps1 [options]
 
 Options:
-  -ForPhp           Install mise-php and PHP 8 for Laravel for PHP.
+  -ForPhp           Install mise-php and PHP for Laravel for PHP.
   -ForRust          Install Rust for Laravel for Rust.
   -ForBoth          Install both the PHP and Rust toolchains.
   -WithNodeNpm      Install Node.js and npm.
@@ -143,34 +153,34 @@ function Use-MiseTool {
 $usePrefix = if ($Global) { 'mise use -g' } else { 'mise use' }
 $plan = @()
 $plan += 'mise plugins install laravel https://github.com/verzly/mise-laravel#latest (only if missing)'
-$plan += 'mise use -g --tool-option auto_update=true laravel@latest'
+$plan += "mise use -g --tool-option auto_update=true laravel@$LaravelVersion"
 
 if ($ForPhp) {
     $plan += 'mise plugins install php https://github.com/verzly/mise-php#latest (only if missing)'
-    $plan += "$usePrefix php@8"
+    $plan += "$usePrefix php@$PhpVersion"
 }
 
 if ($ForRust) {
-    $plan += "$usePrefix rust@stable"
+    $plan += "$usePrefix rust@$RustVersion"
 }
 
 if ($WithNodeNpm) {
-    $plan += "$usePrefix node@26"
+    $plan += "$usePrefix node@$NodeVersion"
 }
 
 if ($WithNodePnpm) {
-    $plan += "$usePrefix node@26"
-    $plan += "$usePrefix pnpm@latest"
+    $plan += "$usePrefix node@$NodeVersion"
+    $plan += "$usePrefix pnpm@$PnpmVersion"
 }
 
 if ($WithBun) {
-    $plan += "$usePrefix bun@latest"
+    $plan += "$usePrefix bun@$BunVersion"
 }
 if (-not $WithoutSqlite) {
-    $plan += "$usePrefix conda:sqlite@latest"
+    $plan += "$usePrefix conda:sqlite@$SqliteVersion"
 }
 if ($WithPostgresql) {
-    $plan += "$usePrefix conda:postgresql@latest"
+    $plan += "$usePrefix conda:postgresql@$PostgresqlVersion"
 }
 
 Write-Host 'The following mise commands will run:'
@@ -186,37 +196,37 @@ if (-not $Yes) {
 }
 
 Install-MisePlugin -Name 'laravel' -Url 'https://github.com/verzly/mise-laravel#latest'
-& mise use -g --tool-option auto_update=true laravel@latest
+& mise use -g --tool-option auto_update=true "laravel@$LaravelVersion"
 if ($LASTEXITCODE -ne 0) {
     throw 'Unable to install the Laravel CLI.'
 }
 
 if ($ForPhp) {
     Install-MisePlugin -Name 'php' -Url 'https://github.com/verzly/mise-php#latest'
-    Use-MiseTool -Spec 'php@8'
+    Use-MiseTool -Spec "php@$PhpVersion"
 }
 
 if ($ForRust) {
-    Use-MiseTool -Spec 'rust@stable'
+    Use-MiseTool -Spec "rust@$RustVersion"
 }
 
 if ($WithNodeNpm) {
-    Use-MiseTool -Spec 'node@26'
+    Use-MiseTool -Spec "node@$NodeVersion"
 }
 
 if ($WithNodePnpm) {
-    Use-MiseTool -Spec 'node@26'
-    Use-MiseTool -Spec 'pnpm@latest'
+    Use-MiseTool -Spec "node@$NodeVersion"
+    Use-MiseTool -Spec "pnpm@$PnpmVersion"
 }
 
 if ($WithBun) {
-    Use-MiseTool -Spec 'bun@latest'
+    Use-MiseTool -Spec "bun@$BunVersion"
 }
 if (-not $WithoutSqlite) {
-    Use-MiseTool -Spec 'conda:sqlite@latest'
+    Use-MiseTool -Spec "conda:sqlite@$SqliteVersion"
 }
 if ($WithPostgresql) {
-    Use-MiseTool -Spec 'conda:postgresql@latest'
+    Use-MiseTool -Spec "conda:postgresql@$PostgresqlVersion"
 }
 
 Write-Host
