@@ -21,6 +21,12 @@ param(
     [Alias('with-bun')]
     [switch]$WithBun,
 
+    [Alias('without-sqlite')]
+    [switch]$WithoutSqlite,
+
+    [Alias('with-postgresql')]
+    [switch]$WithPostgresql,
+
     [Alias('y')]
     [switch]$Yes,
 
@@ -44,6 +50,8 @@ Options:
   -WithNodeNpm      Install Node.js and npm.
   -WithNodePnpm     Install Node.js and pnpm.
   -WithBun          Install Bun.
+  -WithoutSqlite    Skip SQLite (installed by default).
+  -WithPostgresql   Install PostgreSQL via conda.
   -Global, -g       Install the selected toolchains globally instead of locally.
   -Yes, -y          Accept the listed commands without prompting.
   -Help, -h         Show this help.
@@ -158,6 +166,12 @@ if ($WithNodePnpm) {
 if ($WithBun) {
     $plan += "$usePrefix bun@latest"
 }
+if (-not $WithoutSqlite) {
+    $plan += "$usePrefix conda:sqlite@latest"
+}
+if ($WithPostgresql) {
+    $plan += "$usePrefix conda:postgresql@latest"
+}
 
 Write-Host 'The following mise commands will run:'
 $plan | ForEach-Object { Write-Host "  $_" }
@@ -197,6 +211,12 @@ if ($WithNodePnpm) {
 
 if ($WithBun) {
     Use-MiseTool -Spec 'bun@latest'
+}
+if (-not $WithoutSqlite) {
+    Use-MiseTool -Spec 'conda:sqlite@latest'
+}
+if ($WithPostgresql) {
+    Use-MiseTool -Spec 'conda:postgresql@latest'
 }
 
 Write-Host

@@ -185,6 +185,8 @@ Append the flags for the toolchain you need:
 
 Add `-g` / `-Global` to install the optional toolchain globally instead of in the current directory.
 
+SQLite is installed via `conda:sqlite` by default. Add `--with-postgresql` / `-WithPostgresql` to install PostgreSQL too, or `--without-sqlite` / `-WithoutSqlite` to skip SQLite.
+
 If mise is missing, `install/install.sh` offers the official `curl -fsSL https://mise.run | sh` installer, and `install/install.ps1` offers `irm https://mise.run/powershell | iex`. The scripts never run the upstream Laravel `install.sh` or `install.ps1`.
 
 ### Up-to-date
