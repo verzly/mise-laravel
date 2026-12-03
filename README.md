@@ -117,7 +117,7 @@ echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
 
 ```sh
 # Track the latest stable plugin release
-mise plugins install laravel https://github.com/verzly/mise-laravel#latest
+mise plugins install laravel https://github.com/verzly/mise-laravel#stable
 
 # Or pin an exact plugin release
 mise plugins install laravel https://github.com/verzly/mise-laravel#v0.1.0
@@ -133,7 +133,7 @@ laravel --version
 > `auto_update` is opt-in and is honored only in the global config. mise checks for a newer Laravel CLI release when the tool runs or when the shell prompt appears, and stays within the `latest` request. Use an interval such as `auto_update=12h` instead of `true` to check less often.
 
 > [!NOTE]
-> Until the first tagged plugin release is published, install from `#master` instead of `#latest`. The `latest`, `vX`, and `vX.Y` channel tags are created by the release workflow.
+> Install `#stable` for rolling plugin updates, or an exact `#vX.Y.Z` tag for a fixed release.
 
 Once the plugin is installed, continue with [usage](#usage) or [up-to-date](#up-to-date).
 
@@ -177,10 +177,10 @@ The Laravel CLI is always added to the global mise config with `auto_update` ena
 
 ```sh
 # Example: PHP 8.5 + Node.js/npm
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
 
 # Example: Rust + Node.js/npm
-curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-sqlite
+curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-rust --with-node-npm --with-sqlite
 ```
 
 <details>
@@ -196,7 +196,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
-> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
+> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-php --with-node-npm --with-sqlite
 >
 > # Create a new Laravel PHP application
 > laravel new example-app
@@ -218,7 +218,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
-> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
+> curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.sh | sh -s -- --for-rust --with-node-npm --with-postgresql
 >
 > # Create a new Laravel for Rust application
 > laravel new rust-api-demo --rust
@@ -241,10 +241,10 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 
 ```powershell
 # Example: PHP 8.5 + Node.js/npm
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
 
 # Example: Rust + Node.js/npm
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithSqlite
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.ps1))) -ForRust -WithNodeNpm -WithSqlite
 ```
 
 <details>
@@ -260,7 +260,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > cd ~
 >
 > # Install the Laravel CLI, PHP 8.5, Node.js/npm, and SQLite
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.ps1))) -ForPhp -WithNodeNpm -WithSqlite
 >
 > # Create a new Laravel PHP application
 > laravel new example-app
@@ -282,7 +282,7 @@ curl -fsSL https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/
 > cd ~
 >
 > # Install the Laravel CLI, Rust, Node.js/npm, and PostgreSQL
-> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/latest/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
+> & ([scriptblock]::Create((irm https://raw.githubusercontent.com/verzly/mise-laravel/master/install/install.ps1))) -ForRust -WithNodeNpm -WithPostgresql
 >
 > # Create a new Laravel for Rust application
 > laravel new rust-api-demo --rust
@@ -331,11 +331,11 @@ If mise is missing, `install/install.sh` offers the official `curl -fsSL https:/
 ### Up-to-date
 
 ```sh
-# Upgrade the plugin, following its installed target such as #latest
+# Upgrade the plugin, following the installed target such as #stable
 mise plugins update laravel
 
 # Upgrade the plugin to a specific release tag
-mise plugins update laravel#v0.1.0
+mise plugins update laravel#v0.3.0
 
 # Upgrade an installed Laravel CLI version to the latest matching release
 mise upgrade laravel
@@ -343,15 +343,12 @@ mise upgrade laravel
 
 Plugin release channels follow the `verzly` convention:
 
-| Tag | Purpose |
+| Ref | Purpose |
 |---|---|
 | `vX.Y.Z` | Exact immutable plugin release |
-| `vX.Y` | Latest eligible release in a minor series |
-| `vX` | Latest eligible release in a major series |
-| `latest` | Latest stable plugin release |
-| `next` | Latest plugin release, including prereleases |
+| `stable` | Latest stable plugin release (moving branch) |
 
-`latest` never moves to a prerelease. Plugin updates and Laravel CLI updates are separate operations.
+`stable` moves only to stable plugin releases. Plugin updates and Laravel CLI updates are separate operations.
 
 ## Usage
 

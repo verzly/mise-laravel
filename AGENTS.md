@@ -38,6 +38,6 @@ CI smoke tests require the PR's `needs-ci` label or a manual dispatch. Installat
 
 Use professional English for code, comments, documentation, commit messages, issues, and PRs. Keep issue and PR descriptions brief: problem or change, rationale, validation; no templated filler.
 
-Dispatch `.github/workflows/release.yml` from the default branch and choose patch, minor, major, or current recovery. The first release from `0.0.0` uses **minor** to reach `0.1.0`. Releases must not run automatically after PRs. Each release updates a full `vX.Y.Z` tag and the active `vX` and `vX.Y` aliases. `latest` points to the latest stable GitHub release; `next` points to the latest GitHub release, including prereleases. Existing historical aliases remain unchanged. The release workflow uses `GITHUB_TOKEN` by default.
+Dispatch `.github/workflows/release.yml` from the default branch and choose patch, minor, major, or current recovery. The first release from `0.0.0` uses **minor** to reach `0.1.0`. Releases must not run automatically after PRs. Each release creates an immutable `vX.Y.Z` tag and force-updates the single `stable` branch to that release. There are no moving `latest`, `vX`, `vX.Y`, or `next` tags and no prerelease channel. Pin an exact `vX.Y.Z` tag for a fixed plugin version, or use `#stable` for rolling updates. The release workflow uses `GITHUB_TOKEN` by default.
 
 Plugin releases and Laravel CLI releases are independent. Never change `PLUGIN.version` outside the release workflow.

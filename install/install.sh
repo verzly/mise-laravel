@@ -147,7 +147,7 @@ print_use() {
 }
 
 echo "The following mise commands will run:"
-echo "  mise plugins install laravel https://github.com/verzly/mise-laravel#latest (only if missing)"
+echo "  mise plugins install laravel https://github.com/verzly/mise-laravel#stable (only if missing)"
 echo "  mise use -g --tool-option auto_update=true laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then
@@ -191,7 +191,7 @@ if ! confirm "Proceed? [y/N] "; then
   exit 1
 fi
 
-install_plugin laravel "https://github.com/verzly/mise-laravel#latest"
+install_plugin laravel "https://github.com/verzly/mise-laravel#stable"
 mise use -g --tool-option auto_update=true "laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then

@@ -159,7 +159,7 @@ function Use-MiseTool {
 
 $usePrefix = if ($Global) { 'mise use -g' } else { 'mise use' }
 $plan = @()
-$plan += 'mise plugins install laravel https://github.com/verzly/mise-laravel#latest (only if missing)'
+$plan += 'mise plugins install laravel https://github.com/verzly/mise-laravel#stable (only if missing)'
 $plan += "mise use -g --tool-option auto_update=true laravel@$LaravelVersion"
 
 if ($ForPhp) {
@@ -206,7 +206,7 @@ if (-not $Yes) {
     }
 }
 
-Install-MisePlugin -Name 'laravel' -Url 'https://github.com/verzly/mise-laravel#latest'
+Install-MisePlugin -Name 'laravel' -Url 'https://github.com/verzly/mise-laravel#stable'
 & mise use -g --tool-option auto_update=true "laravel@$LaravelVersion"
 if ($LASTEXITCODE -ne 0) {
     throw 'Unable to install the Laravel CLI.'
