@@ -403,7 +403,7 @@ mise use -g --tool-option auto_update=true laravel@latest
 The CLI can create a Laravel PHP application. Install the PHP plugin and a PHP 8.5 runtime before creating the project:
 
 ```sh
-mise plugins install php https://github.com/verzly/mise-php#latest
+mise plugins install php https://github.com/verzly/mise-php#stable
 mise use -g php@8.5
 php --version
 
