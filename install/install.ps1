@@ -163,7 +163,7 @@ $plan += 'mise plugins install laravel https://github.com/verzly/mise-laravel#st
 $plan += "mise use -g --tool-option auto_update=true laravel@$LaravelVersion"
 
 if ($ForPhp) {
-    $plan += 'mise plugins install php https://github.com/verzly/mise-php#latest (only if missing)'
+    $plan += 'mise plugins install php https://github.com/verzly/mise-php#stable (only if missing)'
     $plan += "$usePrefix php@$PhpVersion"
 }
 
@@ -213,7 +213,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($ForPhp) {
-    Install-MisePlugin -Name 'php' -Url 'https://github.com/verzly/mise-php#latest'
+    Install-MisePlugin -Name 'php' -Url 'https://github.com/verzly/mise-php#stable'
     Use-MiseTool -Spec "php@$PhpVersion"
 }
 

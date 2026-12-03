@@ -151,7 +151,7 @@ echo "  mise plugins install laravel https://github.com/verzly/mise-laravel#stab
 echo "  mise use -g --tool-option auto_update=true laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then
-  echo "  mise plugins install php https://github.com/verzly/mise-php#latest (only if missing)"
+  echo "  mise plugins install php https://github.com/verzly/mise-php#stable (only if missing)"
   print_use "php@$php_version"
 fi
 
@@ -195,7 +195,7 @@ install_plugin laravel "https://github.com/verzly/mise-laravel#stable"
 mise use -g --tool-option auto_update=true "laravel@$laravel_version"
 
 if [ "$for_php" = true ]; then
-  install_plugin php "https://github.com/verzly/mise-php#latest"
+  install_plugin php "https://github.com/verzly/mise-php#stable"
   use_tool "php@$php_version"
 fi
 
